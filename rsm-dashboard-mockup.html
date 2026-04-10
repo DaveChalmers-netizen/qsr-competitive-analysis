@@ -335,17 +335,17 @@ body {
 
 .store-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
 
-.store-metric { text-align: center; padding: 6px 4px; background: var(--border-light); border-radius: 6px; }
-.store-metric-val { font-size: 14px; font-weight: 800; line-height: 1.1; }
-.store-metric-val.ok { color: var(--sc-green); }
+.store-metric { text-align: center; padding: 6px 4px; }
+.store-metric-val { font-size: 14px; font-weight: 700; line-height: 1.1; color: var(--text); }
+.store-metric-val.ok { color: var(--text); }
 .store-metric-val.warn { color: var(--amber); }
 .store-metric-val.bad { color: var(--red); }
 .store-metric-lbl { font-size: 9.5px; color: var(--text-muted); margin-top: 1px; }
 
 .store-footer { font-size: 10.5px; color: var(--text-light); margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
 
-.store-labour-tag { font-size: 10.5px; font-weight: 600; }
-.store-labour-tag.ok { color: var(--sc-green); }
+.store-labour-tag { font-size: 10.5px; font-weight: 500; color: var(--text-muted); }
+.store-labour-tag.ok { color: var(--text-muted); }
 .store-labour-tag.warn { color: var(--amber); }
 .store-labour-tag.bad { color: var(--red); }
 
@@ -363,7 +363,7 @@ body {
 }
 
 .feed-title { font-size: 13px; font-weight: 700; }
-.feed-view-all { font-size: 12px; color: var(--sc-green); cursor: pointer; font-weight: 500; }
+.feed-view-all { font-size: 12px; color: var(--text-muted); cursor: pointer; font-weight: 500; }
 
 .feed-item {
   padding: 10px 15px;
@@ -378,15 +378,15 @@ body {
   display: flex; align-items: center; justify-content: center;
   font-size: 12px; flex-shrink: 0; margin-top: 1px;
 }
-.feed-icon-wrap.green { background: var(--sc-green-light); }
+.feed-icon-wrap.green { background: var(--border-light); }
 .feed-icon-wrap.red { background: var(--red-light); }
 .feed-icon-wrap.amber { background: var(--amber-light); }
-.feed-icon-wrap.blue { background: var(--blue-light); }
+.feed-icon-wrap.blue { background: var(--border-light); }
 
 .feed-body { flex: 1; line-height: 1.4; }
 .feed-text { font-size: 12.5px; }
 .feed-text strong { font-weight: 600; }
-.feed-store-tag { font-size: 11px; color: var(--sc-green); font-weight: 500; margin-top: 1px; }
+.feed-store-tag { font-size: 11px; color: var(--text-muted); font-weight: 500; margin-top: 1px; }
 .feed-time { font-size: 11px; color: var(--text-light); white-space: nowrap; padding-top: 1px; }
 
 /* ── SCHEDULE ── */
@@ -416,7 +416,7 @@ body {
 .prog-text { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; width: 40px; text-align: right; }
 
 .pill { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px; white-space: nowrap; }
-.pill-green { background: #dcfce7; color: #166534; }
+.pill-green { background: var(--border-light); color: var(--text-muted); }
 .pill-amber { background: #fef3c7; color: #92400e; }
 .pill-red { background: #fee2e2; color: #991b1b; }
 .pill-gray { background: var(--border-light); color: var(--text-muted); }
@@ -477,7 +477,7 @@ body {
   font-size: 15px; flex-shrink: 0;
 }
 .insight-icon.red { background: var(--red-light); }
-.insight-icon.green { background: var(--sc-green-light); }
+.insight-icon.green { background: var(--border-light); }
 .insight-icon.amber { background: var(--amber-light); }
 
 .insight-title-row { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; }
@@ -521,7 +521,7 @@ body {
 .table-card tr:last-child td { border-bottom: none; }
 .table-card tr:hover td { background: #fafafa; }
 
-td.done { background: #f0fdf4 !important; }
+td.done { background: transparent !important; }
 td.overdue { background: #fef2f2 !important; }
 td.inprog { background: #fffbeb !important; }
 td.pending-cell { color: var(--text-light); }
@@ -540,14 +540,14 @@ td.pending-cell { color: var(--text-light); }
 
 .labour-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .lm-lbl { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 600; margin-bottom: 2px; }
-.lm-val { font-size: 17px; font-weight: 800; }
-.lm-val.ok { color: var(--sc-green); }
+.lm-val { font-size: 17px; font-weight: 800; color: var(--text); }
+.lm-val.ok { color: var(--text); }
 .lm-val.warn { color: var(--amber); }
 .lm-val.bad { color: var(--red); }
 
 .labour-bar-outer { height: 4px; background: var(--border-light); border-radius: 2px; margin-top: 9px; overflow: hidden; }
 .labour-bar-inner { height: 100%; border-radius: 2px; }
-.labour-bar-inner.ok { background: var(--sc-green); }
+.labour-bar-inner.ok { background: #d1d5db; }
 .labour-bar-inner.warn { background: var(--amber); }
 .labour-bar-inner.bad { background: var(--red); }
 
@@ -561,7 +561,7 @@ td.pending-cell { color: var(--text-light); }
 .tr-store { width: 155px; font-size: 13px; font-weight: 600; flex-shrink: 0; }
 .tr-bar-outer { flex: 1; height: 7px; background: var(--border-light); border-radius: 4px; overflow: hidden; }
 .tr-bar-inner { height: 100%; border-radius: 4px; }
-.tr-bar-inner.ok { background: var(--sc-green); }
+.tr-bar-inner.ok { background: #d1d5db; }
 .tr-bar-inner.warn { background: var(--amber); }
 .tr-bar-inner.bad { background: var(--red); }
 .tr-pct { font-size: 13px; font-weight: 700; width: 36px; text-align: right; flex-shrink: 0; }
@@ -1233,64 +1233,64 @@ td.pending-cell { color: var(--text-light); }
             <tr>
               <td><strong>Airport Terminal</strong> <span style="font-size:11px;color:var(--text-muted)">#1103</span></td>
               <td class="overdue">🌡️ <strong style="color:var(--red)">9.2°C</strong> <span style="font-size:11px;color:var(--red)">↑ breach</span></td>
-              <td class="done"><span style="color:var(--sc-green)">−18.4°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">4.1°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">−18.4°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">4.1°C ✓</span></td>
               <td>09:38 AM</td>
               <td><span class="pill pill-red">Critical</span></td>
             </tr>
             <tr>
               <td><strong>Downtown Central</strong> <span style="font-size:11px;color:var(--text-muted)">#1087</span></td>
-              <td class="done"><span style="color:var(--sc-green)">3.8°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">−19.1°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">3.9°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.8°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">−19.1°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.9°C ✓</span></td>
               <td>09:40 AM</td>
               <td><span class="pill pill-green">Normal</span></td>
             </tr>
             <tr>
               <td><strong>Huntington Ave</strong> <span style="font-size:11px;color:var(--text-muted)">#1042</span></td>
-              <td class="done"><span style="color:var(--sc-green)">2.9°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">−20.2°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">4.4°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">2.9°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">−20.2°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">4.4°C ✓</span></td>
               <td>09:39 AM</td>
               <td><span class="pill pill-green">Normal</span></td>
             </tr>
             <tr>
               <td><strong>Westfield Mall</strong> <span style="font-size:11px;color:var(--text-muted)">#1156</span></td>
-              <td class="done"><span style="color:var(--sc-green)">3.3°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">−18.7°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">3.7°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.3°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">−18.7°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.7°C ✓</span></td>
               <td>09:37 AM</td>
               <td><span class="pill pill-green">Normal</span></td>
             </tr>
             <tr>
               <td><strong>Riverside Drive</strong> <span style="font-size:11px;color:var(--text-muted)">#1198</span></td>
               <td class="inprog">🌡️ <strong style="color:var(--amber)">4.8°C</strong> <span style="font-size:11px;color:var(--amber)">↑ near limit</span></td>
-              <td class="done"><span style="color:var(--sc-green)">−17.9°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">4.0°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">−17.9°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">4.0°C ✓</span></td>
               <td>09:35 AM</td>
               <td><span class="pill pill-amber">Watch</span></td>
             </tr>
             <tr>
               <td><strong>Harbor View</strong> <span style="font-size:11px;color:var(--text-muted)">#1221</span></td>
-              <td class="done"><span style="color:var(--sc-green)">2.7°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">−21.0°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">3.5°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">2.7°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">−21.0°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.5°C ✓</span></td>
               <td>09:41 AM</td>
               <td><span class="pill pill-green">Normal</span></td>
             </tr>
             <tr>
               <td><strong>University Quarter</strong> <span style="font-size:11px;color:var(--text-muted)">#1264</span></td>
-              <td class="done"><span style="color:var(--sc-green)">3.1°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">−19.6°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">4.2°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.1°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">−19.6°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">4.2°C ✓</span></td>
               <td>09:33 AM</td>
               <td><span class="pill pill-green">Normal</span></td>
             </tr>
             <tr>
               <td><strong>Pacific Highway</strong> <span style="font-size:11px;color:var(--text-muted)">#1287</span></td>
-              <td class="done"><span style="color:var(--sc-green)">3.6°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">−18.3°C ✓</span></td>
-              <td class="done"><span style="color:var(--sc-green)">3.8°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.6°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">−18.3°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.8°C ✓</span></td>
               <td>09:40 AM</td>
               <td><span class="pill pill-green">Normal</span></td>
             </tr>
@@ -1494,7 +1494,7 @@ td.pending-cell { color: var(--text-light); }
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Today's Revenue Pace</div>
-          <div class="kpi-value" style="color:var(--sc-green)">$41k</div>
+          <div class="kpi-value">$41k</div>
           <div class="kpi-delta up">↑ 6% vs forecast</div>
         </div>
         <div class="kpi-card">
@@ -1666,25 +1666,25 @@ td.pending-cell { color: var(--text-light); }
         <div class="training-row">
           <div class="tr-store">Huntington Ave #1042</div>
           <div class="tr-bar-outer"><div class="tr-bar-inner ok" style="width:96%"></div></div>
-          <div class="tr-pct" style="color:var(--sc-green)">96%</div>
+          <div class="tr-pct">96%</div>
           <div class="tr-count">24/25 members</div>
         </div>
         <div class="training-row">
           <div class="tr-store">Harbor View #1221</div>
           <div class="tr-bar-outer"><div class="tr-bar-inner ok" style="width:91%"></div></div>
-          <div class="tr-pct" style="color:var(--sc-green)">91%</div>
+          <div class="tr-pct">91%</div>
           <div class="tr-count">21/23 members</div>
         </div>
         <div class="training-row">
           <div class="tr-store">Pacific Highway #1287</div>
           <div class="tr-bar-outer"><div class="tr-bar-inner ok" style="width:87%"></div></div>
-          <div class="tr-pct" style="color:var(--sc-green)">87%</div>
+          <div class="tr-pct">87%</div>
           <div class="tr-count">19/22 members</div>
         </div>
         <div class="training-row">
           <div class="tr-store">Westfield Mall #1156</div>
           <div class="tr-bar-outer"><div class="tr-bar-inner ok" style="width:83%"></div></div>
-          <div class="tr-pct" style="color:var(--sc-green)">83%</div>
+          <div class="tr-pct">83%</div>
           <div class="tr-count">20/24 members</div>
         </div>
         <div class="training-row">
@@ -1748,7 +1748,7 @@ td.pending-cell { color: var(--text-light); }
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Critical Findings</div>
-          <div class="kpi-value" style="color:var(--sc-green)">0</div>
+          <div class="kpi-value">0</div>
           <div class="kpi-delta up">↓ 2 vs last quarter</div>
         </div>
       </div>
@@ -1968,7 +1968,7 @@ td.pending-cell { color: var(--text-light); }
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Revenue (MTD)</div>
-          <div class="kpi-value" style="color:var(--sc-green)">$1.2M</div>
+          <div class="kpi-value">$1.2M</div>
           <div class="kpi-delta up">↑ 6% vs forecast</div>
         </div>
         <div class="kpi-card">
