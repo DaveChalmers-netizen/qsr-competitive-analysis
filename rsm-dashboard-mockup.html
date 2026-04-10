@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South Bay Region — Regional Manager Dashboard</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sc-green: #00b274;
+  --sc-green-light: #e6f7f2;
+  --sc-green-mid: #009963;
+  --red: #ef4444;
+  --red-light: #fef2f2;
+  --amber: #f59e0b;
+  --amber-light: #fffbeb;
+  --blue: #3b82f6;
+  --blue-light: #eff6ff;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --text-light: #9ca3af;
+  --bg: #f2f1ef;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --border-light: #f3f4f6;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.1);
+  --radius: 10px;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  background: white;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  padding: 16px 14px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.logo-mark {
+  width: 32px; height: 32px;
+  background: var(--sc-green);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 900; font-size: 15px;
+  flex-shrink: 0;
+}
+
+.logo-text { font-size: 12.5px; font-weight: 700; line-height: 1.3; color: var(--text); }
+.logo-region { font-size: 11px; color: var(--text-muted); font-weight: 400; }
+
+.sidebar-nav { padding: 10px 8px; flex: 1; }
+
+.nav-section-label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-light); font-weight: 600;
+  padding: 10px 8px 5px;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13.5px; color: var(--text-muted); font-weight: 500;
+  transition: all 0.12s;
+  position: relative;
+  margin-bottom: 1px;
+  user-select: none;
+}
+
+.nav-item:hover { background: var(--sc-green-light); color: var(--sc-green-mid); }
+
+.nav-item.active {
+  background: var(--sc-green-light);
+  color: var(--sc-green);
+  font-weight: 600;
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute; left: -8px; top: 5px; bottom: 5px;
+  width: 3px; background: var(--sc-green);
+  border-radius: 0 3px 3px 0;
+}
+
+.nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; opacity: 0.75; }
+.nav-item.active .nav-icon { opacity: 1; }
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--red); color: white;
+  font-size: 10px; font-weight: 700;
+  padding: 1px 6px; border-radius: 20px;
+  min-width: 18px; text-align: center;
+}
+
+.nav-badge.amber { background: var(--amber); }
+
+.sidebar-user {
+  margin-top: auto;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border-light);
+  display: flex; align-items: center; gap: 10px;
+}
+
+.user-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-name { font-size: 12.5px; font-weight: 700; }
+.user-role { font-size: 11px; color: var(--text-muted); }
+
+/* ── MAIN ── */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.top-bar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 0 26px;
+  display: flex; align-items: center; gap: 10px;
+  height: 50px; flex-shrink: 0;
+}
+
+.top-bar-section { font-size: 15px; font-weight: 700; }
+
+.breadcrumb {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--text-muted);
+}
+
+.breadcrumb-sep { color: var(--text-light); }
+
+.top-bar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+.top-bar-date {
+  font-size: 12px; color: var(--text-muted);
+  background: var(--border-light);
+  padding: 4px 11px; border-radius: 20px;
+}
+
+.icon-btn {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--border-light);
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; position: relative;
+  color: var(--text-muted);
+  transition: background 0.12s;
+}
+
+.icon-btn:hover { background: var(--border); }
+
+.notif-dot {
+  position: absolute; top: 5px; right: 5px;
+  width: 7px; height: 7px;
+  background: var(--red); border-radius: 50%;
+  border: 1.5px solid white;
+}
+
+.content-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 26px 40px;
+}
+
+/* ── SECTION HEADER ── */
+.section-head { margin-bottom: 18px; }
+.section-title { font-size: 19px; font-weight: 800; margin-bottom: 2px; }
+.section-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+
+.sub-tabs {
+  display: flex; gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sub-tab {
+  padding: 7px 15px;
+  font-size: 13.5px; font-weight: 500;
+  color: var(--text-muted); cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.12s;
+}
+
+.sub-tab:hover { color: var(--text); }
+
+.sub-tab.active {
+  color: var(--text); font-weight: 700;
+  border-bottom-color: var(--text);
+}
+
+/* ── VIEWS ── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── ALERT STRIP ── */
+.alert-strip { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+
+.alert-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 11px 15px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid transparent;
+}
+
+.alert-card.critical { border-left-color: var(--red); }
+.alert-card.warning { border-left-color: var(--amber); }
+
+.alert-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.alert-icon.red { background: var(--red-light); }
+.alert-icon.amber { background: var(--amber-light); }
+
+.alert-body { flex: 1; }
+
+.alert-store { font-size: 13px; font-weight: 700; margin-bottom: 1px; }
+.alert-store .store-id { font-weight: 400; color: var(--text-muted); margin-left: 5px; font-size: 12px; }
+.alert-msg { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+.alert-time { font-size: 11px; color: var(--text-light); white-space: nowrap; margin: 0 8px; }
+
+.btn-primary {
+  background: var(--sc-green); color: white; border: none;
+  border-radius: 7px; padding: 6px 13px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  white-space: nowrap; font-family: var(--font);
+  transition: background 0.12s;
+}
+.btn-primary:hover { background: var(--sc-green-mid); }
+
+.btn-ghost {
+  background: transparent; color: var(--text-muted); border: 1px solid var(--border);
+  border-radius: 7px; padding: 6px 13px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  white-space: nowrap; font-family: var(--font);
+}
+
+/* ── KPI ROW ── */
+.kpi-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 11px; margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: white; border-radius: var(--radius);
+  padding: 15px 17px; box-shadow: var(--shadow);
+}
+
+.kpi-label {
+  font-size: 10.5px; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--text-muted);
+  font-weight: 600; margin-bottom: 7px;
+}
+
+.kpi-value { font-size: 32px; font-weight: 800; line-height: 1; margin-bottom: 5px; }
+
+.kpi-delta { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 3px; }
+.kpi-delta.up { color: var(--sc-green); }
+.kpi-delta.down { color: var(--red); }
+.kpi-delta.neutral { color: var(--text-muted); }
+
+/* ── TWO COL LAYOUT ── */
+.two-col { display: grid; grid-template-columns: 1fr 330px; gap: 14px; margin-bottom: 18px; }
+
+/* ── STORE GRID ── */
+.store-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+.store-card {
+  background: white; border-radius: var(--radius);
+  padding: 13px 15px; box-shadow: var(--shadow);
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.12s;
+}
+
+.store-card:hover { box-shadow: var(--shadow-md); }
+.store-card.critical { border-color: #fca5a5; background: #fffafa; }
+.store-card.warning { border-color: #fde68a; background: #fffdf5; }
+
+.store-card-top {
+  display: flex; align-items: center; gap: 7px; margin-bottom: 9px;
+}
+
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.status-dot.green { background: var(--sc-green); }
+.status-dot.amber { background: var(--amber); }
+.status-dot.red {
+  background: var(--red);
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+  50% { box-shadow: 0 0 0 4px rgba(239,68,68,0); }
+}
+
+.store-name { font-size: 13px; font-weight: 700; flex: 1; }
+.store-num { font-size: 10px; color: var(--text-light); background: var(--border-light); padding: 2px 7px; border-radius: 20px; }
+
+.store-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+
+.store-metric { text-align: center; padding: 6px 4px; background: var(--border-light); border-radius: 6px; }
+.store-metric-val { font-size: 14px; font-weight: 800; line-height: 1.1; }
+.store-metric-val.ok { color: var(--sc-green); }
+.store-metric-val.warn { color: var(--amber); }
+.store-metric-val.bad { color: var(--red); }
+.store-metric-lbl { font-size: 9.5px; color: var(--text-muted); margin-top: 1px; }
+
+.store-footer { font-size: 10.5px; color: var(--text-light); margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+
+.store-labour-tag { font-size: 10.5px; font-weight: 600; }
+.store-labour-tag.ok { color: var(--sc-green); }
+.store-labour-tag.warn { color: var(--amber); }
+.store-labour-tag.bad { color: var(--red); }
+
+/* ── FEED ── */
+.feed-card {
+  background: white; border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+  height: fit-content;
+}
+
+.feed-header {
+  padding: 13px 15px 9px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.feed-title { font-size: 13px; font-weight: 700; }
+.feed-view-all { font-size: 12px; color: var(--sc-green); cursor: pointer; font-weight: 500; }
+
+.feed-item {
+  padding: 10px 15px;
+  display: flex; gap: 9px;
+  border-bottom: 1px solid var(--border-light);
+  align-items: flex-start;
+}
+.feed-item:last-child { border-bottom: none; }
+
+.feed-icon-wrap {
+  width: 27px; height: 27px; border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0; margin-top: 1px;
+}
+.feed-icon-wrap.green { background: var(--sc-green-light); }
+.feed-icon-wrap.red { background: var(--red-light); }
+.feed-icon-wrap.amber { background: var(--amber-light); }
+.feed-icon-wrap.blue { background: var(--blue-light); }
+
+.feed-body { flex: 1; line-height: 1.4; }
+.feed-text { font-size: 12.5px; }
+.feed-text strong { font-weight: 600; }
+.feed-store-tag { font-size: 11px; color: var(--sc-green); font-weight: 500; margin-top: 1px; }
+.feed-time { font-size: 11px; color: var(--text-light); white-space: nowrap; padding-top: 1px; }
+
+/* ── SCHEDULE ── */
+.schedule-card {
+  background: white; border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden; margin-bottom: 14px;
+}
+.schedule-head { padding: 13px 17px 9px; border-bottom: 1px solid var(--border-light); font-size: 13px; font-weight: 700; }
+
+.schedule-row {
+  display: flex; align-items: center; padding: 10px 17px;
+  border-bottom: 1px solid var(--border-light); gap: 12px;
+}
+.schedule-row:last-child { border-bottom: none; }
+.schedule-row:hover { background: #fafafa; }
+
+.sched-time { font-size: 13px; font-weight: 700; width: 52px; color: var(--text-muted); flex-shrink: 0; }
+.sched-name { flex: 1; font-size: 13px; font-weight: 500; }
+.sched-scope { font-size: 11.5px; color: var(--text-muted); width: 100px; flex-shrink: 0; }
+
+.prog-wrap { display: flex; align-items: center; gap: 8px; width: 130px; flex-shrink: 0; }
+.prog-bar-outer { flex: 1; height: 5px; background: var(--border-light); border-radius: 3px; overflow: hidden; }
+.prog-bar-inner { height: 100%; border-radius: 3px; }
+.prog-bar-inner.green { background: var(--sc-green); }
+.prog-bar-inner.amber { background: var(--amber); }
+.prog-bar-inner.red { background: var(--red); }
+.prog-text { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; width: 40px; text-align: right; }
+
+.pill { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 20px; white-space: nowrap; }
+.pill-green { background: #dcfce7; color: #166534; }
+.pill-amber { background: #fef3c7; color: #92400e; }
+.pill-red { background: #fee2e2; color: #991b1b; }
+.pill-gray { background: var(--border-light); color: var(--text-muted); }
+
+/* ── AGENT SECTION ── */
+.agent-card {
+  background: white; border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden; margin-bottom: 14px;
+}
+
+.agent-head {
+  padding: 13px 17px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.agent-avatar {
+  width: 30px; height: 30px;
+  background: var(--sc-green-light);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+
+.agent-name { font-size: 13.5px; font-weight: 700; }
+.agent-status-line {
+  font-size: 11px; color: var(--sc-green);
+  display: flex; align-items: center; gap: 4px;
+}
+.agent-status-line::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--sc-green); border-radius: 50%;
+}
+
+.ask-btn {
+  margin-left: auto;
+  background: var(--sc-green); color: white; border: none;
+  border-radius: 7px; padding: 7px 14px;
+  font-size: 12.5px; font-weight: 600; cursor: pointer;
+  font-family: var(--font); transition: background 0.12s;
+}
+.ask-btn:hover { background: var(--sc-green-mid); }
+
+.insight-item {
+  padding: 13px 17px;
+  display: flex; gap: 12px;
+  border-bottom: 1px solid var(--border-light);
+  border-left: 3px solid transparent;
+}
+.insight-item:last-child { border-bottom: none; }
+.insight-item.ia { border-left-color: var(--red); }
+.insight-item.it { border-left-color: var(--sc-green); }
+.insight-item.ir { border-left-color: var(--amber); }
+
+.insight-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.insight-icon.red { background: var(--red-light); }
+.insight-icon.green { background: var(--sc-green-light); }
+.insight-icon.amber { background: var(--amber-light); }
+
+.insight-title-row { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; }
+.insight-title { font-size: 13.5px; font-weight: 700; }
+
+.insight-tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.04em; }
+.tag-a { background: #fee2e2; color: #991b1b; }
+.tag-t { background: #dcfce7; color: #166534; }
+.tag-r { background: #fef3c7; color: #92400e; }
+
+.insight-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 3px; }
+.insight-ts { font-size: 11px; color: var(--text-light); }
+
+/* ── CHART ── */
+.chart-card {
+  background: white; border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 18px 22px; margin-bottom: 14px;
+}
+.chart-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3px; }
+.chart-title { font-size: 15px; font-weight: 700; }
+.chart-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.chart-badge {
+  font-size: 12px; font-weight: 600; color: var(--sc-green);
+  background: var(--sc-green-light); padding: 4px 10px; border-radius: 20px;
+  display: flex; align-items: center; gap: 3px;
+}
+
+/* ── INSPECTION TABLE ── */
+.table-card {
+  background: white; border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden; margin-bottom: 14px;
+}
+.table-card table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table-card th {
+  background: var(--border-light); padding: 9px 13px;
+  text-align: left; font-size: 10.5px; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--text-muted); font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+.table-card td { padding: 9px 13px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+.table-card tr:last-child td { border-bottom: none; }
+.table-card tr:hover td { background: #fafafa; }
+
+td.done { background: #f0fdf4 !important; }
+td.overdue { background: #fef2f2 !important; }
+td.inprog { background: #fffbeb !important; }
+td.pending-cell { color: var(--text-light); }
+
+.cell-check { font-size: 14px; display: flex; align-items: center; justify-content: center; }
+
+/* ── LABOUR / SCHEDULING ── */
+.labour-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-bottom: 14px; }
+
+.labour-card {
+  background: white; border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 14px 16px;
+}
+.labour-store { font-size: 13.5px; font-weight: 700; margin-bottom: 1px; }
+.labour-shift { font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px; }
+
+.labour-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lm-lbl { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 600; margin-bottom: 2px; }
+.lm-val { font-size: 17px; font-weight: 800; }
+.lm-val.ok { color: var(--sc-green); }
+.lm-val.warn { color: var(--amber); }
+.lm-val.bad { color: var(--red); }
+
+.labour-bar-outer { height: 4px; background: var(--border-light); border-radius: 2px; margin-top: 9px; overflow: hidden; }
+.labour-bar-inner { height: 100%; border-radius: 2px; }
+.labour-bar-inner.ok { background: var(--sc-green); }
+.labour-bar-inner.warn { background: var(--amber); }
+.labour-bar-inner.bad { background: var(--red); }
+
+/* ── TRAINING ── */
+.training-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 17px; border-bottom: 1px solid var(--border-light);
+}
+.training-row:last-child { border-bottom: none; }
+.training-row:hover { background: #fafafa; }
+.tr-store { width: 155px; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+.tr-bar-outer { flex: 1; height: 7px; background: var(--border-light); border-radius: 4px; overflow: hidden; }
+.tr-bar-inner { height: 100%; border-radius: 4px; }
+.tr-bar-inner.ok { background: var(--sc-green); }
+.tr-bar-inner.warn { background: var(--amber); }
+.tr-bar-inner.bad { background: var(--red); }
+.tr-pct { font-size: 13px; font-weight: 700; width: 36px; text-align: right; flex-shrink: 0; }
+.tr-count { font-size: 11.5px; color: var(--text-muted); width: 95px; text-align: right; flex-shrink: 0; }
+
+/* ── ACTIONS LIST ── */
+.action-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 17px; border-bottom: 1px solid var(--border-light);
+}
+.action-row:last-child { border-bottom: none; }
+.action-row:hover { background: #fafafa; }
+
+.priority-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.priority-dot.high { background: var(--red); }
+.priority-dot.med { background: var(--amber); }
+.priority-dot.low { background: var(--sc-green); }
+
+.action-body { flex: 1; }
+.action-title { font-size: 13.5px; font-weight: 600; margin-bottom: 2px; }
+.action-meta { font-size: 12px; color: var(--text-muted); display: flex; gap: 10px; flex-wrap: wrap; }
+.action-meta span { display: flex; align-items: center; gap: 3px; }
+.action-right { text-align: right; flex-shrink: 0; }
+.action-due { font-size: 12px; font-weight: 600; }
+.action-due.overdue { color: var(--red); }
+.action-due.today { color: var(--amber); }
+.action-due.ok { color: var(--text-muted); }
+
+.section-divider { margin: 18px 0 14px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-light); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">SC</div>
+    <div>
+      <div class="logo-text">SafetyCulture</div>
+      <div class="logo-region">South Bay Region</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-item active" onclick="switchView('today', this)">
+      <span class="nav-icon">🏠</span> Today
+    </div>
+    <div class="nav-item" onclick="switchView('foodsafety', this)">
+      <span class="nav-icon">🌡️</span> Food Safety
+      <span class="nav-badge">3</span>
+    </div>
+    <div class="nav-item" onclick="switchView('brandstandards', this)">
+      <span class="nav-icon">✅</span> Brand Standards
+    </div>
+    <div class="nav-item" onclick="switchView('scheduling', this)">
+      <span class="nav-icon">📅</span> Scheduling
+      <span class="nav-badge amber">2</span>
+    </div>
+    <div class="nav-item" onclick="switchView('myteam', this)">
+      <span class="nav-icon">👥</span> My Team
+    </div>
+    <div class="nav-item" onclick="switchView('compliance', this)">
+      <span class="nav-icon">📋</span> Compliance &amp; Audits
+    </div>
+    <div class="nav-item" onclick="switchView('incidents', this)">
+      <span class="nav-icon">⚠️</span> Incidents
+    </div>
+    <div class="nav-item" onclick="switchView('maintenance', this)">
+      <span class="nav-icon">🔧</span> Maintenance
+      <span class="nav-badge">1</span>
+    </div>
+    <div class="nav-item" onclick="switchView('reports', this)">
+      <span class="nav-icon">📊</span> Reports
+    </div>
+  </nav>
+
+  <div class="sidebar-user">
+    <div class="user-avatar">SC</div>
+    <div>
+      <div class="user-name">Sarah Chen</div>
+      <div class="user-role">Regional Manager</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════════════════ -->
+<div class="main">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="breadcrumb">
+      <span>South Bay Region</span>
+      <span class="breadcrumb-sep">›</span>
+      <span id="topbar-title" style="font-weight:700;color:var(--text)">Today</span>
+    </div>
+    <div class="top-bar-right">
+      <div class="top-bar-date">Thu 10 Apr 2026 — 09:41 AM</div>
+      <button class="icon-btn" title="Search">🔍</button>
+      <button class="icon-btn" title="Notifications">
+        🔔
+        <span class="notif-dot"></span>
+      </button>
+      <div class="user-avatar" style="width:30px;height:30px;font-size:11px">SC</div>
+    </div>
+  </div>
+
+  <!-- CONTENT AREA -->
+  <div class="content-area">
+
+    <!-- ═══════════════════════════════════════════════
+         VIEW: TODAY
+    ═══════════════════════════════════════════════ -->
+    <div class="view active" id="view-today">
+
+      <div class="section-head">
+        <div class="section-title">Good morning, Sarah 👋</div>
+        <div class="section-sub">8 stores · 3 items need your attention right now</div>
+        <div class="sub-tabs">
+          <div class="sub-tab active">Insights</div>
+          <div class="sub-tab">Activity</div>
+          <div class="sub-tab">Configuration</div>
+        </div>
+      </div>
+
+      <!-- ALERTS -->
+      <div class="alert-strip">
+        <div class="alert-card critical">
+          <div class="alert-icon red">🚨</div>
+          <div class="alert-body">
+            <div class="alert-store">Airport Terminal <span class="store-id">#1103</span></div>
+            <div class="alert-msg">Walk-in cooler breach: 9.2°C (threshold 5°C) · Logged 02:14 AM · No corrective action assigned yet</div>
+          </div>
+          <div class="alert-time">7h 27m ago</div>
+          <button class="btn-primary">Assign Action</button>
+        </div>
+        <div class="alert-card warning">
+          <div class="alert-icon amber">⏰</div>
+          <div class="alert-body">
+            <div class="alert-store">Downtown Central <span class="store-id">#1087</span></div>
+            <div class="alert-msg">Opening checklist not started · Shift start was 06:00 AM · 3h 41m overdue</div>
+          </div>
+          <div class="alert-time">3h 41m ago</div>
+          <button class="btn-primary">Chase Now</button>
+        </div>
+        <div class="alert-card warning">
+          <div class="alert-icon amber">📌</div>
+          <div class="alert-body">
+            <div class="alert-store">Riverside Drive <span class="store-id">#1198</span></div>
+            <div class="alert-msg">Corrective action overdue 3 days: "Sanitizer dispenser repair" · Assigned to Jamie L.</div>
+          </div>
+          <div class="alert-time">3 days overdue</div>
+          <button class="btn-ghost">View Action</button>
+        </div>
+      </div>
+
+      <!-- KPI ROW -->
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Region Score</div>
+          <div class="kpi-value">91<span style="font-size:18px;font-weight:600">%</span></div>
+          <div class="kpi-delta up">↑ 3 vs last week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Checks Due Today</div>
+          <div class="kpi-value">24</div>
+          <div class="kpi-delta neutral">16 complete · 8 pending</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Open Actions</div>
+          <div class="kpi-value" style="color:var(--amber)">7</div>
+          <div class="kpi-delta down">↑ 2 new today</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Food Safety Alerts</div>
+          <div class="kpi-value" style="color:var(--red)">3</div>
+          <div class="kpi-delta down">↓ 1 resolved</div>
+        </div>
+      </div>
+
+      <!-- STORE GRID + ACTIVITY FEED -->
+      <div class="two-col">
+
+        <!-- STORE GRID -->
+        <div class="store-grid">
+
+          <div class="store-card critical">
+            <div class="store-card-top">
+              <div class="status-dot red"></div>
+              <div class="store-name">Airport Terminal</div>
+              <div class="store-num">#1103</div>
+            </div>
+            <div class="store-metrics">
+              <div class="store-metric">
+                <div class="store-metric-val bad">1/4</div>
+                <div class="store-metric-lbl">Checks done</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val bad">1 alert</div>
+                <div class="store-metric-lbl">Temp status</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val bad">3</div>
+                <div class="store-metric-lbl">Open actions</div>
+              </div>
+            </div>
+            <div class="store-footer">
+              <span>Last activity 7h ago</span>
+              <span class="store-labour-tag warn">Labour 34%</span>
+            </div>
+          </div>
+
+          <div class="store-card warning">
+            <div class="store-card-top">
+              <div class="status-dot amber"></div>
+              <div class="store-name">Downtown Central</div>
+              <div class="store-num">#1087</div>
+            </div>
+            <div class="store-metrics">
+              <div class="store-metric">
+                <div class="store-metric-val warn">0/4</div>
+                <div class="store-metric-lbl">Checks done</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val ok">All clear</div>
+                <div class="store-metric-lbl">Temp status</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val warn">1</div>
+                <div class="store-metric-lbl">Open actions</div>
+              </div>
+            </div>
+            <div class="store-footer">
+              <span>Last activity 3h 41m ago</span>
+              <span class="store-labour-tag ok">Labour 28%</span>
+            </div>
+          </div>
+
+          <div class="store-card warning">
+            <div class="store-card-top">
+              <div class="status-dot amber"></div>
+              <div class="store-name">Riverside Drive</div>
+              <div class="store-num">#1198</div>
+            </div>
+            <div class="store-metrics">
+              <div class="store-metric">
+                <div class="store-metric-val ok">3/4</div>
+                <div class="store-metric-lbl">Checks done</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val ok">All clear</div>
+                <div class="store-metric-lbl">Temp status</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val warn">2</div>
+                <div class="store-metric-lbl">Open actions</div>
+              </div>
+            </div>
+            <div class="store-footer">
+              <span>Last activity 22 min ago</span>
+              <span class="store-labour-tag ok">Labour 29%</span>
+            </div>
+          </div>
+
+          <div class="store-card warning">
+            <div class="store-card-top">
+              <div class="status-dot amber"></div>
+              <div class="store-name">University Quarter</div>
+              <div class="store-num">#1264</div>
+            </div>
+            <div class="store-metrics">
+              <div class="store-metric">
+                <div class="store-metric-val ok">4/4</div>
+                <div class="store-metric-lbl">Checks done</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val ok">All clear</div>
+                <div class="store-metric-lbl">Temp status</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val ok">0</div>
+                <div class="store-metric-lbl">Open actions</div>
+              </div>
+            </div>
+            <div class="store-footer">
+              <span>Training 61% complete</span>
+              <span class="store-labour-tag ok">Labour 27%</span>
+            </div>
+          </div>
+
+          <div class="store-card">
+            <div class="store-card-top">
+              <div class="status-dot green"></div>
+              <div class="store-name">Huntington Ave</div>
+              <div class="store-num">#1042</div>
+            </div>
+            <div class="store-metrics">
+              <div class="store-metric">
+                <div class="store-metric-val ok">4/4</div>
+                <div class="store-metric-lbl">Checks done</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val ok">All clear</div>
+                <div class="store-metric-lbl">Temp status</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val ok">0</div>
+                <div class="store-metric-lbl">Open actions</div>
+              </div>
+            </div>
+            <div class="store-footer">
+              <span>Last activity 8 min ago</span>
+              <span class="store-labour-tag ok">Labour 26%</span>
+            </div>
+          </div>
+
+          <div class="store-card">
+            <div class="store-card-top">
+              <div class="status-dot green"></div>
+              <div class="store-name">Westfield Mall</div>
+              <div class="store-num">#1156</div>
+            </div>
+            <div class="store-metrics">
+              <div class="store-metric">
+                <div class="store-metric-val ok">4/4</div>
+                <div class="store-metric-lbl">Checks done</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val ok">All clear</div>
+                <div class="store-metric-lbl">Temp status</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val ok">1</div>
+                <div class="store-metric-lbl">Open actions</div>
+              </div>
+            </div>
+            <div class="store-footer">
+              <span>Last activity 34 min ago</span>
+              <span class="store-labour-tag ok">Labour 28%</span>
+            </div>
+          </div>
+
+          <div class="store-card">
+            <div class="store-card-top">
+              <div class="status-dot green"></div>
+              <div class="store-name">Harbor View</div>
+              <div class="store-num">#1221</div>
+            </div>
+            <div class="store-metrics">
+              <div class="store-metric">
+                <div class="store-metric-val ok">4/4</div>
+                <div class="store-metric-lbl">Checks done</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val ok">All clear</div>
+                <div class="store-metric-lbl">Temp status</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val ok">0</div>
+                <div class="store-metric-lbl">Open actions</div>
+              </div>
+            </div>
+            <div class="store-footer">
+              <span>Last activity 8 min ago</span>
+              <span class="store-labour-tag ok">Labour 25%</span>
+            </div>
+          </div>
+
+          <div class="store-card">
+            <div class="store-card-top">
+              <div class="status-dot green"></div>
+              <div class="store-name">Pacific Highway</div>
+              <div class="store-num">#1287</div>
+            </div>
+            <div class="store-metrics">
+              <div class="store-metric">
+                <div class="store-metric-val ok">4/4</div>
+                <div class="store-metric-lbl">Checks done</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val ok">All clear</div>
+                <div class="store-metric-lbl">Temp status</div>
+              </div>
+              <div class="store-metric">
+                <div class="store-metric-val ok">0</div>
+                <div class="store-metric-lbl">Open actions</div>
+              </div>
+            </div>
+            <div class="store-footer">
+              <span>Last activity 1h ago</span>
+              <span class="store-labour-tag ok">Labour 27%</span>
+            </div>
+          </div>
+
+        </div><!-- /store-grid -->
+
+        <!-- ACTIVITY FEED -->
+        <div>
+          <div class="feed-card">
+            <div class="feed-header">
+              <div class="feed-title">Live Activity</div>
+              <div class="feed-view-all">View all →</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-icon-wrap red">🚨</div>
+              <div class="feed-body">
+                <div class="feed-text"><strong>Temp breach</strong> — Walk-in cooler 9.2°C</div>
+                <div class="feed-store-tag">Airport Terminal #1103</div>
+              </div>
+              <div class="feed-time">7h 27m</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-icon-wrap amber">📌</div>
+              <div class="feed-body">
+                <div class="feed-text"><strong>Action created:</strong> Cooler breach investigation</div>
+                <div class="feed-store-tag">Airport Terminal #1103</div>
+              </div>
+              <div class="feed-time">7h 26m</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-icon-wrap green">✅</div>
+              <div class="feed-body">
+                <div class="feed-text"><strong>Marcus T.</strong> completed Opening Checklist</div>
+                <div class="feed-store-tag">Harbor View #1221</div>
+              </div>
+              <div class="feed-time">8 min</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-icon-wrap green">✅</div>
+              <div class="feed-body">
+                <div class="feed-text"><strong>Sarah K.</strong> completed Food Safety Check</div>
+                <div class="feed-store-tag">Huntington Ave #1042</div>
+              </div>
+              <div class="feed-time">31 min</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-icon-wrap blue">📚</div>
+              <div class="feed-body">
+                <div class="feed-text">Training reminder sent: Food Handling Module</div>
+                <div class="feed-store-tag">University Quarter #1264</div>
+              </div>
+              <div class="feed-time">3h ago</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-icon-wrap green">✅</div>
+              <div class="feed-body">
+                <div class="feed-text"><strong>Priya N.</strong> completed Opening Checklist</div>
+                <div class="feed-store-tag">Westfield Mall #1156</div>
+              </div>
+              <div class="feed-time">3h 12m</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-icon-wrap amber">⏰</div>
+              <div class="feed-body">
+                <div class="feed-text">Opening checklist still not started</div>
+                <div class="feed-store-tag">Downtown Central #1087</div>
+              </div>
+              <div class="feed-time">3h 41m</div>
+            </div>
+          </div>
+
+          <!-- TODAY'S SCHEDULE -->
+          <div style="margin-top:12px">
+            <div class="schedule-card">
+              <div class="schedule-head">Today's Schedule</div>
+              <div class="schedule-row">
+                <div class="sched-time">06:00</div>
+                <div class="sched-name">Opening Checks</div>
+                <div class="sched-scope">All 8 stores</div>
+                <div class="prog-wrap">
+                  <div class="prog-bar-outer"><div class="prog-bar-inner amber" style="width:62%"></div></div>
+                  <div class="prog-text">5/8</div>
+                </div>
+                <div class="pill pill-amber">In progress</div>
+              </div>
+              <div class="schedule-row">
+                <div class="sched-time">11:30</div>
+                <div class="sched-name">Mid-shift Food Safety</div>
+                <div class="sched-scope">All 8 stores</div>
+                <div class="prog-wrap">
+                  <div class="prog-bar-outer"><div class="prog-bar-inner green" style="width:50%"></div></div>
+                  <div class="prog-text">4/8</div>
+                </div>
+                <div class="pill pill-amber">In progress</div>
+              </div>
+              <div class="schedule-row">
+                <div class="sched-time">14:00</div>
+                <div class="sched-name">Equipment Check</div>
+                <div class="sched-scope">Riverside Dr</div>
+                <div class="prog-wrap">
+                  <div class="prog-bar-outer"><div class="prog-bar-inner red" style="width:0%"></div></div>
+                  <div class="prog-text">0/1</div>
+                </div>
+                <div class="pill pill-red">Overdue</div>
+              </div>
+              <div class="schedule-row">
+                <div class="sched-time">22:00</div>
+                <div class="sched-name">Closing Checks</div>
+                <div class="sched-scope">All 8 stores</div>
+                <div class="prog-wrap">
+                  <div class="prog-bar-outer"></div>
+                  <div class="prog-text" style="color:var(--text-light)">—</div>
+                </div>
+                <div class="pill pill-gray">Not yet due</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /right col -->
+      </div><!-- /two-col -->
+
+      <!-- REGIONAL OPS AGENT -->
+      <div class="agent-card">
+        <div class="agent-head">
+          <div class="agent-avatar">✦</div>
+          <div>
+            <div class="agent-name">Regional Ops Agent</div>
+            <div class="agent-status-line">Active · Updated 6 min ago</div>
+          </div>
+          <button class="ask-btn">✦ Ask Agent</button>
+        </div>
+        <div class="insight-item ia">
+          <div class="insight-icon red">🚨</div>
+          <div>
+            <div class="insight-title-row">
+              <div class="insight-title">Walk-in cooler breach unresolved — 7 hours</div>
+              <div class="insight-tag tag-a">ALERT</div>
+            </div>
+            <div class="insight-desc">Airport Terminal #1103 walk-in recorded 9.2°C at 02:14 AM. Temperature returned to range briefly but re-breached at 06:40 AM. No corrective action has been assigned. Affected product window: estimated 4+ hours.</div>
+            <div class="insight-ts">7h 27m ago</div>
+          </div>
+        </div>
+        <div class="insight-item it">
+          <div class="insight-icon green">📈</div>
+          <div>
+            <div class="insight-title-row">
+              <div class="insight-title">Region compliance up 3 points week-on-week</div>
+              <div class="insight-tag tag-t">TREND</div>
+            </div>
+            <div class="insight-desc">Rolling 7-day compliance score is 91%, up from 88% last week. Huntington Ave and Harbor View are consistent high performers. Improvement driven by opening check completion rate.</div>
+            <div class="insight-ts">1h ago</div>
+          </div>
+        </div>
+        <div class="insight-item ir">
+          <div class="insight-icon amber">💡</div>
+          <div>
+            <div class="insight-title-row">
+              <div class="insight-title">University Quarter training below 65% — certification deadline in 12 days</div>
+              <div class="insight-tag tag-r">RECOMMENDATION</div>
+            </div>
+            <div class="insight-desc">7 team members at University Quarter #1264 have not completed Food Handling certification. Based on completion rates, current pace will miss the Apr 22 deadline by 3–4 days. Consider scheduling a group session.</div>
+            <div class="insight-ts">3h ago</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /view-today -->
+
+
+    <!-- ═══════════════════════════════════════════════
+         VIEW: FOOD SAFETY
+    ═══════════════════════════════════════════════ -->
+    <div class="view" id="view-foodsafety">
+
+      <div class="section-head">
+        <div class="section-title">Food Safety</div>
+        <div class="section-sub">Temperature monitoring, HACCP checks, food handling compliance · South Bay Region</div>
+        <div class="sub-tabs">
+          <div class="sub-tab active">Insights</div>
+          <div class="sub-tab">Workflows</div>
+          <div class="sub-tab">Data Tables</div>
+          <div class="sub-tab">Activity</div>
+          <div class="sub-tab">Configuration</div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Compliance Score</div>
+          <div class="kpi-value">94<span style="font-size:18px;font-weight:600">%</span></div>
+          <div class="kpi-delta up">↑ 2 vs last month</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Temp Exceptions</div>
+          <div class="kpi-value" style="color:var(--red)">3</div>
+          <div class="kpi-delta down">↑ 1 from last week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Inspections (30D)</div>
+          <div class="kpi-value">89</div>
+          <div class="kpi-delta up">↑ 7 vs prior period</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Overdue Actions</div>
+          <div class="kpi-value" style="color:var(--amber)">2</div>
+          <div class="kpi-delta down">↑ 2 this week</div>
+        </div>
+      </div>
+
+      <!-- TREND CHART -->
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <div class="chart-title">Compliance Score Trend</div>
+            <div class="chart-subtitle">12-month rolling food safety score across all 8 stores</div>
+          </div>
+          <div class="chart-badge">↑ Trending up</div>
+        </div>
+        <div class="chart-wrap">
+          <svg width="100%" height="160" viewBox="0 0 820 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00b274" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#00b274" stop-opacity="0.01"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="0" y1="30" x2="820" y2="30" stroke="#f3f4f6" stroke-width="1"/>
+            <line x1="0" y1="60" x2="820" y2="60" stroke="#f3f4f6" stroke-width="1"/>
+            <line x1="0" y1="90" x2="820" y2="90" stroke="#f3f4f6" stroke-width="1"/>
+            <line x1="0" y1="120" x2="820" y2="120" stroke="#f3f4f6" stroke-width="1"/>
+            <!-- Y labels -->
+            <text x="0" y="34" font-size="10" fill="#9ca3af">100%</text>
+            <text x="0" y="64" font-size="10" fill="#9ca3af">95%</text>
+            <text x="0" y="94" font-size="10" fill="#9ca3af">90%</text>
+            <text x="0" y="124" font-size="10" fill="#9ca3af">85%</text>
+            <!-- Area fill -->
+            <path d="M 38 122 L 108 108 L 178 115 L 248 130 L 318 100 L 388 88 L 458 74 L 528 62 L 598 78 L 668 60 L 738 52 L 808 48 L 808 150 L 38 150 Z" fill="url(#chartFill)"/>
+            <!-- Line -->
+            <path d="M 38 122 L 108 108 L 178 115 L 248 130 L 318 100 L 388 88 L 458 74 L 528 62 L 598 78 L 668 60 L 738 52 L 808 48" fill="none" stroke="#00b274" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- Data points -->
+            <circle cx="38" cy="122" r="3.5" fill="#00b274"/>
+            <circle cx="528" cy="62" r="3.5" fill="#00b274"/>
+            <circle cx="808" cy="48" r="4.5" fill="#00b274" stroke="white" stroke-width="2"/>
+            <!-- X labels -->
+            <text x="30" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">Apr</text>
+            <text x="100" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">May</text>
+            <text x="170" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">Jun</text>
+            <text x="240" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">Jul</text>
+            <text x="318" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">Aug</text>
+            <text x="388" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">Sep</text>
+            <text x="458" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">Oct</text>
+            <text x="528" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">Nov</text>
+            <text x="598" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">Dec</text>
+            <text x="668" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">Jan</text>
+            <text x="738" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">Feb</text>
+            <text x="808" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">Mar</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- TEMPERATURE STATUS TABLE -->
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Store</th>
+              <th>Walk-in Cooler</th>
+              <th>Freezer</th>
+              <th>Prep Area</th>
+              <th>Last Reading</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Airport Terminal</strong> <span style="font-size:11px;color:var(--text-muted)">#1103</span></td>
+              <td class="overdue">🌡️ <strong style="color:var(--red)">9.2°C</strong> <span style="font-size:11px;color:var(--red)">↑ breach</span></td>
+              <td class="done"><span style="color:var(--sc-green)">−18.4°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">4.1°C ✓</span></td>
+              <td>09:38 AM</td>
+              <td><span class="pill pill-red">Critical</span></td>
+            </tr>
+            <tr>
+              <td><strong>Downtown Central</strong> <span style="font-size:11px;color:var(--text-muted)">#1087</span></td>
+              <td class="done"><span style="color:var(--sc-green)">3.8°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">−19.1°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">3.9°C ✓</span></td>
+              <td>09:40 AM</td>
+              <td><span class="pill pill-green">Normal</span></td>
+            </tr>
+            <tr>
+              <td><strong>Huntington Ave</strong> <span style="font-size:11px;color:var(--text-muted)">#1042</span></td>
+              <td class="done"><span style="color:var(--sc-green)">2.9°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">−20.2°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">4.4°C ✓</span></td>
+              <td>09:39 AM</td>
+              <td><span class="pill pill-green">Normal</span></td>
+            </tr>
+            <tr>
+              <td><strong>Westfield Mall</strong> <span style="font-size:11px;color:var(--text-muted)">#1156</span></td>
+              <td class="done"><span style="color:var(--sc-green)">3.3°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">−18.7°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">3.7°C ✓</span></td>
+              <td>09:37 AM</td>
+              <td><span class="pill pill-green">Normal</span></td>
+            </tr>
+            <tr>
+              <td><strong>Riverside Drive</strong> <span style="font-size:11px;color:var(--text-muted)">#1198</span></td>
+              <td class="inprog">🌡️ <strong style="color:var(--amber)">4.8°C</strong> <span style="font-size:11px;color:var(--amber)">↑ near limit</span></td>
+              <td class="done"><span style="color:var(--sc-green)">−17.9°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">4.0°C ✓</span></td>
+              <td>09:35 AM</td>
+              <td><span class="pill pill-amber">Watch</span></td>
+            </tr>
+            <tr>
+              <td><strong>Harbor View</strong> <span style="font-size:11px;color:var(--text-muted)">#1221</span></td>
+              <td class="done"><span style="color:var(--sc-green)">2.7°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">−21.0°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">3.5°C ✓</span></td>
+              <td>09:41 AM</td>
+              <td><span class="pill pill-green">Normal</span></td>
+            </tr>
+            <tr>
+              <td><strong>University Quarter</strong> <span style="font-size:11px;color:var(--text-muted)">#1264</span></td>
+              <td class="done"><span style="color:var(--sc-green)">3.1°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">−19.6°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">4.2°C ✓</span></td>
+              <td>09:33 AM</td>
+              <td><span class="pill pill-green">Normal</span></td>
+            </tr>
+            <tr>
+              <td><strong>Pacific Highway</strong> <span style="font-size:11px;color:var(--text-muted)">#1287</span></td>
+              <td class="done"><span style="color:var(--sc-green)">3.6°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">−18.3°C ✓</span></td>
+              <td class="done"><span style="color:var(--sc-green)">3.8°C ✓</span></td>
+              <td>09:40 AM</td>
+              <td><span class="pill pill-green">Normal</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- FOOD SAFETY AGENT -->
+      <div class="agent-card">
+        <div class="agent-head">
+          <div class="agent-avatar">✦</div>
+          <div>
+            <div class="agent-name">Food Safety Agent</div>
+            <div class="agent-status-line">Active · Updated 6 min ago</div>
+          </div>
+          <button class="ask-btn">✦ Ask Agent</button>
+        </div>
+        <div class="insight-item ia">
+          <div class="insight-icon red">🌡️</div>
+          <div>
+            <div class="insight-title-row">
+              <div class="insight-title">Airport Terminal cooler breach — potential product impact</div>
+              <div class="insight-tag tag-a">ALERT</div>
+            </div>
+            <div class="insight-desc">Walk-in cooler at Airport Terminal was above 5°C threshold for approximately 7 hours. Products stored during this window — including dairy, prepared proteins, and cut produce — may require assessment. Recommend urgent store visit and stock audit.</div>
+            <div class="insight-ts">7h 27m ago</div>
+          </div>
+        </div>
+        <div class="insight-item ir">
+          <div class="insight-icon amber">⚠️</div>
+          <div>
+            <div class="insight-title-row">
+              <div class="insight-title">Riverside Drive cooler trending toward threshold</div>
+              <div class="insight-tag tag-r">RECOMMENDATION</div>
+            </div>
+            <div class="insight-desc">Walk-in cooler at Riverside Drive #1198 has been trending upward and is currently at 4.8°C — 0.2°C from the alert threshold. Historical data shows this unit exceeded limits twice in the past 90 days, typically between 2–6 PM. Schedule a preventive maintenance check.</div>
+            <div class="insight-ts">42 min ago</div>
+          </div>
+        </div>
+        <div class="insight-item it">
+          <div class="insight-icon green">✅</div>
+          <div>
+            <div class="insight-title-row">
+              <div class="insight-title">HACCP compliance rate at 94% — highest in 6 months</div>
+              <div class="insight-tag tag-t">TREND</div>
+            </div>
+            <div class="insight-desc">Rolling 30-day HACCP compliance across the region is 94%, up from 89% in October. Opening checklist completion is the primary driver — particularly strong at Huntington Ave, Harbor View, and Pacific Highway.</div>
+            <div class="insight-ts">1h ago</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /view-foodsafety -->
+
+
+    <!-- ═══════════════════════════════════════════════
+         VIEW: BRAND STANDARDS
+    ═══════════════════════════════════════════════ -->
+    <div class="view" id="view-brandstandards">
+
+      <div class="section-head">
+        <div class="section-title">Brand Standards</div>
+        <div class="section-sub">Opening &amp; closing checks, cleanliness, operational compliance · South Bay Region</div>
+        <div class="sub-tabs">
+          <div class="sub-tab active">Insights</div>
+          <div class="sub-tab">Workflows</div>
+          <div class="sub-tab">Data Tables</div>
+          <div class="sub-tab">Activity</div>
+          <div class="sub-tab">Configuration</div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Brand Compliance</div>
+          <div class="kpi-value">88<span style="font-size:18px;font-weight:600">%</span></div>
+          <div class="kpi-delta up">↑ 4 vs last month</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Opening Checks (today)</div>
+          <div class="kpi-value">5<span style="font-size:18px;font-weight:500">/8</span></div>
+          <div class="kpi-delta down">3 not started</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Failed Items (30D)</div>
+          <div class="kpi-value" style="color:var(--amber)">14</div>
+          <div class="kpi-delta down">↑ 3 vs prior period</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg Score per Visit</div>
+          <div class="kpi-value">91<span style="font-size:18px;font-weight:600">%</span></div>
+          <div class="kpi-delta up">↑ 2 pts</div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Store</th>
+              <th>Opening</th>
+              <th>Mid-shift Food Safety</th>
+              <th>Equipment</th>
+              <th>Closing</th>
+              <th>Overall</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Airport Terminal</strong> <span style="font-size:11px;color:var(--text-muted)">#1103</span></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="overdue"><div class="cell-check">🔴</div></td>
+              <td class="pending-cell">—</td>
+              <td><span class="pill pill-amber">67%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Downtown Central</strong> <span style="font-size:11px;color:var(--text-muted)">#1087</span></td>
+              <td class="overdue"><div class="cell-check">🔴</div></td>
+              <td class="inprog"><div class="cell-check">🟡</div></td>
+              <td class="pending-cell">—</td>
+              <td class="pending-cell">—</td>
+              <td><span class="pill pill-red">25%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Huntington Ave</strong> <span style="font-size:11px;color:var(--text-muted)">#1042</span></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="pending-cell">—</td>
+              <td><span class="pill pill-green">100%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Westfield Mall</strong> <span style="font-size:11px;color:var(--text-muted)">#1156</span></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="pending-cell">—</td>
+              <td><span class="pill pill-green">100%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Riverside Drive</strong> <span style="font-size:11px;color:var(--text-muted)">#1198</span></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="overdue"><div class="cell-check">🔴</div></td>
+              <td class="pending-cell">—</td>
+              <td><span class="pill pill-amber">67%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Harbor View</strong> <span style="font-size:11px;color:var(--text-muted)">#1221</span></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="pending-cell">—</td>
+              <td><span class="pill pill-green">100%</span></td>
+            </tr>
+            <tr>
+              <td><strong>University Quarter</strong> <span style="font-size:11px;color:var(--text-muted)">#1264</span></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="inprog"><div class="cell-check">🟡</div></td>
+              <td class="pending-cell">—</td>
+              <td class="pending-cell">—</td>
+              <td><span class="pill pill-amber">75%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Pacific Highway</strong> <span style="font-size:11px;color:var(--text-muted)">#1287</span></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="pending-cell">—</td>
+              <td><span class="pill pill-green">100%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- /view-brandstandards -->
+
+
+    <!-- ═══════════════════════════════════════════════
+         VIEW: SCHEDULING
+    ═══════════════════════════════════════════════ -->
+    <div class="view" id="view-scheduling">
+
+      <div class="section-head">
+        <div class="section-title">Scheduling</div>
+        <div class="section-sub">Shift coverage, labour cost vs. revenue, open shifts · South Bay Region</div>
+        <div class="sub-tabs">
+          <div class="sub-tab active">Insights</div>
+          <div class="sub-tab">Shift Calendar</div>
+          <div class="sub-tab">Labour Costs</div>
+          <div class="sub-tab">Forecasting</div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Region Labour %</div>
+          <div class="kpi-value">28<span style="font-size:18px;font-weight:600">%</span></div>
+          <div class="kpi-delta up">↓ 1pt vs target ✓</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Today's Revenue Pace</div>
+          <div class="kpi-value" style="color:var(--sc-green)">$41k</div>
+          <div class="kpi-delta up">↑ 6% vs forecast</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Open Shifts</div>
+          <div class="kpi-value" style="color:var(--amber)">2</div>
+          <div class="kpi-delta down">Cover needed today</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Scheduled Staff Today</div>
+          <div class="kpi-value">64</div>
+          <div class="kpi-delta neutral">vs 68 demand forecast</div>
+        </div>
+      </div>
+
+      <!-- OPEN SHIFT ALERTS -->
+      <div class="alert-strip" style="margin-bottom:14px">
+        <div class="alert-card warning">
+          <div class="alert-icon amber">📅</div>
+          <div class="alert-body">
+            <div class="alert-store">Downtown Central <span class="store-id">#1087</span></div>
+            <div class="alert-msg">2 crew members called out for PM shift (2–10 PM). Shift currently understaffed by 2. Peak dinner period 5–8 PM.</div>
+          </div>
+          <div class="alert-time">Since 07:00</div>
+          <button class="btn-primary">Find Cover</button>
+        </div>
+        <div class="alert-card warning">
+          <div class="alert-icon amber">📅</div>
+          <div class="alert-body">
+            <div class="alert-store">University Quarter <span class="store-id">#1264</span></div>
+            <div class="alert-msg">Shift supervisor called in sick. Opening shift running without supervisor cover since 06:00 AM.</div>
+          </div>
+          <div class="alert-time">Since 05:50</div>
+          <button class="btn-primary">Find Cover</button>
+        </div>
+      </div>
+
+      <!-- LABOUR PER STORE -->
+      <div class="section-divider">Labour vs Revenue by Store — Today</div>
+      <div class="labour-grid">
+        <div class="labour-card">
+          <div class="labour-store">Airport Terminal <span style="font-size:11px;color:var(--text-muted);font-weight:400">#1103</span></div>
+          <div class="labour-shift">7 staff on shift · 2 PM, 5 AM</div>
+          <div class="labour-metrics">
+            <div><div class="lm-lbl">Labour %</div><div class="lm-val warn">34%</div></div>
+            <div><div class="lm-lbl">Revenue</div><div class="lm-val ok">$4.2k</div></div>
+            <div><div class="lm-lbl">vs Forecast</div><div class="lm-val ok">+3%</div></div>
+          </div>
+          <div class="labour-bar-outer"><div class="labour-bar-inner warn" style="width:68%"></div></div>
+        </div>
+        <div class="labour-card">
+          <div class="labour-store">Downtown Central <span style="font-size:11px;color:var(--text-muted);font-weight:400">#1087</span></div>
+          <div class="labour-shift">6 staff on shift · 2 understaffed</div>
+          <div class="labour-metrics">
+            <div><div class="lm-lbl">Labour %</div><div class="lm-val ok">28%</div></div>
+            <div><div class="lm-lbl">Revenue</div><div class="lm-val ok">$5.1k</div></div>
+            <div><div class="lm-lbl">vs Forecast</div><div class="lm-val bad">−8%</div></div>
+          </div>
+          <div class="labour-bar-outer"><div class="labour-bar-inner ok" style="width:56%"></div></div>
+        </div>
+        <div class="labour-card">
+          <div class="labour-store">Huntington Ave <span style="font-size:11px;color:var(--text-muted);font-weight:400">#1042</span></div>
+          <div class="labour-shift">9 staff on shift · Fully covered</div>
+          <div class="labour-metrics">
+            <div><div class="lm-lbl">Labour %</div><div class="lm-val ok">26%</div></div>
+            <div><div class="lm-lbl">Revenue</div><div class="lm-val ok">$6.8k</div></div>
+            <div><div class="lm-lbl">vs Forecast</div><div class="lm-val ok">+11%</div></div>
+          </div>
+          <div class="labour-bar-outer"><div class="labour-bar-inner ok" style="width:52%"></div></div>
+        </div>
+        <div class="labour-card">
+          <div class="labour-store">Westfield Mall <span style="font-size:11px;color:var(--text-muted);font-weight:400">#1156</span></div>
+          <div class="labour-shift">8 staff on shift · Fully covered</div>
+          <div class="labour-metrics">
+            <div><div class="lm-lbl">Labour %</div><div class="lm-val ok">28%</div></div>
+            <div><div class="lm-lbl">Revenue</div><div class="lm-val ok">$5.9k</div></div>
+            <div><div class="lm-lbl">vs Forecast</div><div class="lm-val ok">+4%</div></div>
+          </div>
+          <div class="labour-bar-outer"><div class="labour-bar-inner ok" style="width:56%"></div></div>
+        </div>
+        <div class="labour-card">
+          <div class="labour-store">Riverside Drive <span style="font-size:11px;color:var(--text-muted);font-weight:400">#1198</span></div>
+          <div class="labour-shift">7 staff on shift · Fully covered</div>
+          <div class="labour-metrics">
+            <div><div class="lm-lbl">Labour %</div><div class="lm-val ok">29%</div></div>
+            <div><div class="lm-lbl">Revenue</div><div class="lm-val ok">$4.7k</div></div>
+            <div><div class="lm-lbl">vs Forecast</div><div class="lm-val ok">+2%</div></div>
+          </div>
+          <div class="labour-bar-outer"><div class="labour-bar-inner ok" style="width:58%"></div></div>
+        </div>
+        <div class="labour-card">
+          <div class="labour-store">Harbor View <span style="font-size:11px;color:var(--text-muted);font-weight:400">#1221</span></div>
+          <div class="labour-shift">8 staff on shift · Fully covered</div>
+          <div class="labour-metrics">
+            <div><div class="lm-lbl">Labour %</div><div class="lm-val ok">25%</div></div>
+            <div><div class="lm-lbl">Revenue</div><div class="lm-val ok">$6.2k</div></div>
+            <div><div class="lm-lbl">vs Forecast</div><div class="lm-val ok">+7%</div></div>
+          </div>
+          <div class="labour-bar-outer"><div class="labour-bar-inner ok" style="width:50%"></div></div>
+        </div>
+        <div class="labour-card">
+          <div class="labour-store">University Quarter <span style="font-size:11px;color:var(--text-muted);font-weight:400">#1264</span></div>
+          <div class="labour-shift">5 staff on shift · No supervisor</div>
+          <div class="labour-metrics">
+            <div><div class="lm-lbl">Labour %</div><div class="lm-val ok">27%</div></div>
+            <div><div class="lm-lbl">Revenue</div><div class="lm-val ok">$4.4k</div></div>
+            <div><div class="lm-lbl">vs Forecast</div><div class="lm-val warn">−5%</div></div>
+          </div>
+          <div class="labour-bar-outer"><div class="labour-bar-inner ok" style="width:54%"></div></div>
+        </div>
+        <div class="labour-card">
+          <div class="labour-store">Pacific Highway <span style="font-size:11px;color:var(--text-muted);font-weight:400">#1287</span></div>
+          <div class="labour-shift">8 staff on shift · Fully covered</div>
+          <div class="labour-metrics">
+            <div><div class="lm-lbl">Labour %</div><div class="lm-val ok">27%</div></div>
+            <div><div class="lm-lbl">Revenue</div><div class="lm-val ok">$3.7k</div></div>
+            <div><div class="lm-lbl">vs Forecast</div><div class="lm-val ok">+1%</div></div>
+          </div>
+          <div class="labour-bar-outer"><div class="labour-bar-inner ok" style="width:54%"></div></div>
+        </div>
+      </div>
+
+    </div><!-- /view-scheduling -->
+
+
+    <!-- ═══════════════════════════════════════════════
+         VIEW: MY TEAM
+    ═══════════════════════════════════════════════ -->
+    <div class="view" id="view-myteam">
+
+      <div class="section-head">
+        <div class="section-title">My Team</div>
+        <div class="section-sub">Training completion, certifications, onboarding progress · South Bay Region</div>
+        <div class="sub-tabs">
+          <div class="sub-tab active">Insights</div>
+          <div class="sub-tab">Training Modules</div>
+          <div class="sub-tab">Certifications</div>
+          <div class="sub-tab">Activity</div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Region Training</div>
+          <div class="kpi-value">78<span style="font-size:18px;font-weight:600">%</span></div>
+          <div class="kpi-delta up">↑ 5 vs last month</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Certifications Due (30D)</div>
+          <div class="kpi-value" style="color:var(--amber)">11</div>
+          <div class="kpi-delta down">Food handling + HACCP</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">New Starters (MTD)</div>
+          <div class="kpi-value">6</div>
+          <div class="kpi-delta neutral">4 onboarding complete</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Team Members</div>
+          <div class="kpi-value">64</div>
+          <div class="kpi-delta up">↑ 3 vs last month</div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div style="padding:13px 17px 9px;font-size:13px;font-weight:700;border-bottom:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:center">
+          Training Completion by Store
+          <span style="font-size:12px;font-weight:400;color:var(--text-muted)">Food Handling · HACCP · Opening Procedures · Emergency Response</span>
+        </div>
+        <div class="training-row">
+          <div class="tr-store">Huntington Ave #1042</div>
+          <div class="tr-bar-outer"><div class="tr-bar-inner ok" style="width:96%"></div></div>
+          <div class="tr-pct" style="color:var(--sc-green)">96%</div>
+          <div class="tr-count">24/25 members</div>
+        </div>
+        <div class="training-row">
+          <div class="tr-store">Harbor View #1221</div>
+          <div class="tr-bar-outer"><div class="tr-bar-inner ok" style="width:91%"></div></div>
+          <div class="tr-pct" style="color:var(--sc-green)">91%</div>
+          <div class="tr-count">21/23 members</div>
+        </div>
+        <div class="training-row">
+          <div class="tr-store">Pacific Highway #1287</div>
+          <div class="tr-bar-outer"><div class="tr-bar-inner ok" style="width:87%"></div></div>
+          <div class="tr-pct" style="color:var(--sc-green)">87%</div>
+          <div class="tr-count">19/22 members</div>
+        </div>
+        <div class="training-row">
+          <div class="tr-store">Westfield Mall #1156</div>
+          <div class="tr-bar-outer"><div class="tr-bar-inner ok" style="width:83%"></div></div>
+          <div class="tr-pct" style="color:var(--sc-green)">83%</div>
+          <div class="tr-count">20/24 members</div>
+        </div>
+        <div class="training-row">
+          <div class="tr-store">Airport Terminal #1103</div>
+          <div class="tr-bar-outer"><div class="tr-bar-inner ok" style="width:78%"></div></div>
+          <div class="tr-pct">78%</div>
+          <div class="tr-count">18/23 members</div>
+        </div>
+        <div class="training-row">
+          <div class="tr-store">Downtown Central #1087</div>
+          <div class="tr-bar-outer"><div class="tr-bar-inner ok" style="width:74%"></div></div>
+          <div class="tr-pct">74%</div>
+          <div class="tr-count">17/23 members</div>
+        </div>
+        <div class="training-row">
+          <div class="tr-store">Riverside Drive #1198</div>
+          <div class="tr-bar-outer"><div class="tr-bar-inner warn" style="width:69%"></div></div>
+          <div class="tr-pct" style="color:var(--amber)">69%</div>
+          <div class="tr-count">16/23 members</div>
+        </div>
+        <div class="training-row">
+          <div class="tr-store">University Quarter #1264</div>
+          <div class="tr-bar-outer"><div class="tr-bar-inner warn" style="width:61%"></div></div>
+          <div class="tr-pct" style="color:var(--amber)">61%</div>
+          <div class="tr-count">14/23 members</div>
+        </div>
+      </div>
+
+    </div><!-- /view-myteam -->
+
+
+    <!-- ═══════════════════════════════════════════════
+         VIEW: COMPLIANCE & AUDITS
+    ═══════════════════════════════════════════════ -->
+    <div class="view" id="view-compliance">
+      <div class="section-head">
+        <div class="section-title">Compliance &amp; Audits</div>
+        <div class="section-sub">Scheduled audits, regulatory readiness, audit scores · South Bay Region</div>
+        <div class="sub-tabs">
+          <div class="sub-tab active">Insights</div>
+          <div class="sub-tab">Audit Schedule</div>
+          <div class="sub-tab">History</div>
+          <div class="sub-tab">Readiness</div>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Avg Audit Score</div>
+          <div class="kpi-value">91<span style="font-size:18px;font-weight:600">%</span></div>
+          <div class="kpi-delta up">↑ 3 vs last quarter</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Audits This Month</div>
+          <div class="kpi-value">5</div>
+          <div class="kpi-delta neutral">3 complete · 2 scheduled</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Next Unannounced</div>
+          <div class="kpi-value" style="font-size:20px;padding-top:6px">Est. May</div>
+          <div class="kpi-delta neutral">Health dept · any store</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Critical Findings</div>
+          <div class="kpi-value" style="color:var(--sc-green)">0</div>
+          <div class="kpi-delta up">↓ 2 vs last quarter</div>
+        </div>
+      </div>
+      <div class="agent-card">
+        <div class="agent-head">
+          <div class="agent-avatar">✦</div>
+          <div>
+            <div class="agent-name">Compliance Agent</div>
+            <div class="agent-status-line">Active · Updated 2h ago</div>
+          </div>
+          <button class="ask-btn">✦ Ask Agent</button>
+        </div>
+        <div class="insight-item ir">
+          <div class="insight-icon amber">📋</div>
+          <div>
+            <div class="insight-title-row">
+              <div class="insight-title">Airport Terminal audit readiness is at risk</div>
+              <div class="insight-tag tag-r">RECOMMENDATION</div>
+            </div>
+            <div class="insight-desc">Following today's cooler breach, Airport Terminal #1103 would score approximately 74% in an unannounced health inspection — below the 80% target. The open corrective action on the cooler, combined with 3 outstanding documentation gaps, creates significant exposure. Address before any planned or surprise visits.</div>
+            <div class="insight-ts">2h ago</div>
+          </div>
+        </div>
+        <div class="insight-item it">
+          <div class="insight-icon green">🏆</div>
+          <div>
+            <div class="insight-title-row">
+              <div class="insight-title">Huntington Ave scored 98% in last week's brand audit</div>
+              <div class="insight-tag tag-t">TREND</div>
+            </div>
+            <div class="insight-desc">Huntington Ave #1042 achieved a 98% brand compliance score in last week's unannounced regional audit — highest in the region for Q1. Consistent opening checklist performance and zero overdue actions are the key drivers. Consider sharing their opening SOP as a best-practice template across the region.</div>
+            <div class="insight-ts">5 days ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         VIEW: INCIDENTS
+    ═══════════════════════════════════════════════ -->
+    <div class="view" id="view-incidents">
+      <div class="section-head">
+        <div class="section-title">Incidents</div>
+        <div class="section-sub">Reported incidents, investigations, follow-ups · South Bay Region</div>
+        <div class="sub-tabs">
+          <div class="sub-tab active">Insights</div>
+          <div class="sub-tab">Open Incidents</div>
+          <div class="sub-tab">History</div>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Open Incidents</div>
+          <div class="kpi-value" style="color:var(--amber)">2</div>
+          <div class="kpi-delta down">1 new this week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Resolved (30D)</div>
+          <div class="kpi-value">7</div>
+          <div class="kpi-delta up">↓ 3 vs prior period</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg Resolution Time</div>
+          <div class="kpi-value" style="font-size:22px;padding-top:6px">3.2d</div>
+          <div class="kpi-delta up">↓ 0.8d vs last quarter</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Near-Misses (30D)</div>
+          <div class="kpi-value">3</div>
+          <div class="kpi-delta neutral">All closed</div>
+        </div>
+      </div>
+      <div class="table-card">
+        <div style="padding:13px 17px 9px;font-size:13px;font-weight:700;border-bottom:1px solid var(--border-light)">Open Incidents</div>
+        <div class="action-row">
+          <div class="priority-dot high"></div>
+          <div class="action-body">
+            <div class="action-title">Customer illness complaint — suspected food handling</div>
+            <div class="action-meta">
+              <span>📍 Airport Terminal #1103</span>
+              <span>👤 Assigned: Sarah Chen (you)</span>
+              <span>📁 Investigation open</span>
+            </div>
+          </div>
+          <div class="action-right">
+            <div class="action-due overdue">Opened today</div>
+            <div style="margin-top:4px"><span class="pill pill-red">High priority</span></div>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="priority-dot med"></div>
+          <div class="action-body">
+            <div class="action-title">Slip and fall — wet floor, no signage</div>
+            <div class="action-meta">
+              <span>📍 Riverside Drive #1198</span>
+              <span>👤 Assigned: Jamie L.</span>
+              <span>📁 Awaiting witness statement</span>
+            </div>
+          </div>
+          <div class="action-right">
+            <div class="action-due today">3 days open</div>
+            <div style="margin-top:4px"><span class="pill pill-amber">Medium</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         VIEW: MAINTENANCE
+    ═══════════════════════════════════════════════ -->
+    <div class="view" id="view-maintenance">
+      <div class="section-head">
+        <div class="section-title">Maintenance</div>
+        <div class="section-sub">Equipment issues, preventive maintenance, repair requests · South Bay Region</div>
+        <div class="sub-tabs">
+          <div class="sub-tab active">Insights</div>
+          <div class="sub-tab">Open Work Orders</div>
+          <div class="sub-tab">Assets</div>
+          <div class="sub-tab">Schedule</div>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Open Work Orders</div>
+          <div class="kpi-value" style="color:var(--amber)">4</div>
+          <div class="kpi-delta down">↑ 1 new today</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Overdue PM Checks</div>
+          <div class="kpi-value" style="color:var(--red)">1</div>
+          <div class="kpi-delta down">Riverside Drive cooler</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Resolved (30D)</div>
+          <div class="kpi-value">12</div>
+          <div class="kpi-delta up">↑ 3 vs prior month</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Assets Monitored</div>
+          <div class="kpi-value">24</div>
+          <div class="kpi-delta neutral">Coolers, freezers + fryers</div>
+        </div>
+      </div>
+      <div class="table-card">
+        <div style="padding:13px 17px 9px;font-size:13px;font-weight:700;border-bottom:1px solid var(--border-light)">Open Work Orders</div>
+        <div class="action-row">
+          <div class="priority-dot high"></div>
+          <div class="action-body">
+            <div class="action-title">Walk-in cooler investigation — post breach</div>
+            <div class="action-meta"><span>📍 Airport Terminal #1103</span><span>🔧 Refrigeration tech called</span></div>
+          </div>
+          <div class="action-right">
+            <div class="action-due overdue">Opened today</div>
+            <div style="margin-top:4px"><span class="pill pill-red">Critical</span></div>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="priority-dot med"></div>
+          <div class="action-body">
+            <div class="action-title">Sanitizer dispenser repair</div>
+            <div class="action-meta"><span>📍 Riverside Drive #1198</span><span>👤 Jamie L.</span></div>
+          </div>
+          <div class="action-right">
+            <div class="action-due overdue">3 days overdue</div>
+            <div style="margin-top:4px"><span class="pill pill-amber">Medium</span></div>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="priority-dot low"></div>
+          <div class="action-body">
+            <div class="action-title">Deep fryer #2 service — annual PM</div>
+            <div class="action-meta"><span>📍 Westfield Mall #1156</span><span>👤 Facilities team</span></div>
+          </div>
+          <div class="action-right">
+            <div class="action-due today">Due Apr 15</div>
+            <div style="margin-top:4px"><span class="pill pill-green">On track</span></div>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="priority-dot low"></div>
+          <div class="action-body">
+            <div class="action-title">Drive-through speaker system replacement</div>
+            <div class="action-meta"><span>📍 Downtown Central #1087</span><span>👤 IT/Facilities</span></div>
+          </div>
+          <div class="action-right">
+            <div class="action-due ok">Due Apr 22</div>
+            <div style="margin-top:4px"><span class="pill pill-green">On track</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         VIEW: REPORTS
+    ═══════════════════════════════════════════════ -->
+    <div class="view" id="view-reports">
+      <div class="section-head">
+        <div class="section-title">Reports</div>
+        <div class="section-sub">Weekly and monthly performance summaries across South Bay Region</div>
+        <div class="sub-tabs">
+          <div class="sub-tab active">Overview</div>
+          <div class="sub-tab">Weekly</div>
+          <div class="sub-tab">Monthly</div>
+          <div class="sub-tab">Export</div>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Region Score (MTD)</div>
+          <div class="kpi-value">91<span style="font-size:18px;font-weight:600">%</span></div>
+          <div class="kpi-delta up">↑ 4 vs Mar avg</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Checks Completed (MTD)</div>
+          <div class="kpi-value">312</div>
+          <div class="kpi-delta up">↑ 28 vs prior month</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Revenue (MTD)</div>
+          <div class="kpi-value" style="color:var(--sc-green)">$1.2M</div>
+          <div class="kpi-delta up">↑ 6% vs forecast</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Labour % (MTD)</div>
+          <div class="kpi-value">28<span style="font-size:18px;font-weight:600">%</span></div>
+          <div class="kpi-delta up">↓ 1pt vs target ✓</div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <div class="chart-title">Region Performance — Week on Week</div>
+            <div class="chart-subtitle">Compliance score vs revenue index · last 12 weeks</div>
+          </div>
+          <div class="chart-badge">↑ Both trending up</div>
+        </div>
+        <div class="chart-wrap">
+          <svg width="100%" height="160" viewBox="0 0 820 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="chartFill2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00b274" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#00b274" stop-opacity="0.01"/>
+              </linearGradient>
+              <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.10"/>
+                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.01"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="40" x2="820" y2="40" stroke="#f3f4f6" stroke-width="1"/>
+            <line x1="0" y1="80" x2="820" y2="80" stroke="#f3f4f6" stroke-width="1"/>
+            <line x1="0" y1="120" x2="820" y2="120" stroke="#f3f4f6" stroke-width="1"/>
+            <!-- Revenue line (blue) -->
+            <path d="M 34 110 L 102 105 L 170 100 L 238 95 L 306 98 L 374 88 L 442 82 L 510 78 L 578 72 L 646 68 L 714 60 L 782 55" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 2" stroke-linejoin="round"/>
+            <!-- Compliance fill + line (green) -->
+            <path d="M 34 118 L 102 112 L 170 120 L 238 125 L 306 108 L 374 95 L 442 85 L 510 75 L 578 80 L 646 68 L 714 58 L 782 52 L 782 150 L 34 150 Z" fill="url(#chartFill2)"/>
+            <path d="M 34 118 L 102 112 L 170 120 L 238 125 L 306 108 L 374 95 L 442 85 L 510 75 L 578 80 L 646 68 L 714 58 L 782 52" fill="none" stroke="#00b274" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="782" cy="52" r="4.5" fill="#00b274" stroke="white" stroke-width="2"/>
+            <!-- Week labels -->
+            <text x="34" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">W1</text>
+            <text x="102" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">W2</text>
+            <text x="170" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">W3</text>
+            <text x="238" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">W4</text>
+            <text x="306" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">W5</text>
+            <text x="374" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">W6</text>
+            <text x="442" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">W7</text>
+            <text x="510" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">W8</text>
+            <text x="578" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">W9</text>
+            <text x="646" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">W10</text>
+            <text x="714" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">W11</text>
+            <text x="782" y="155" font-size="10" fill="#9ca3af" text-anchor="middle">W12</text>
+            <!-- Legend -->
+            <rect x="640" y="18" width="10" height="3" fill="#00b274" rx="1"/>
+            <text x="654" y="23" font-size="10" fill="#6b7280">Compliance</text>
+            <rect x="720" y="15" width="10" height="3" fill="#3b82f6" rx="1"/>
+            <text x="734" y="23" font-size="10" fill="#6b7280">Revenue</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content-area -->
+</div><!-- /main -->
+
+<script>
+function switchView(viewId, navEl) {
+  // Update nav
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  navEl.classList.add('active');
+
+  // Update views
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById('view-' + viewId);
+  if (target) target.classList.add('active');
+
+  // Update topbar title
+  const titles = {
+    today: 'Today',
+    foodsafety: 'Food Safety',
+    brandstandards: 'Brand Standards',
+    scheduling: 'Scheduling',
+    myteam: 'My Team',
+    compliance: 'Compliance & Audits',
+    incidents: 'Incidents',
+    maintenance: 'Maintenance',
+    reports: 'Reports'
+  };
+  document.getElementById('topbar-title').textContent = titles[viewId] || viewId;
+}
+</script>
+
+</body>
+</html>
