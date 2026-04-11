@@ -24,8 +24,8 @@
   --card: #ffffff;
   --border: #e5e7eb;
   --border-light: #f3f4f6;
-  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-md: 0 4px 14px rgba(0,0,0,0.1);
+  --shadow: 0 0 0 1px var(--border);
+  --shadow-md: 0 0 0 1px var(--border);
   --radius: 10px;
   --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
@@ -92,7 +92,7 @@ body {
   user-select: none;
 }
 
-.nav-item:hover { background: var(--sc-green-light); color: var(--sc-green-mid); }
+.nav-item:hover { background: var(--border-light); color: var(--text); }
 
 .nav-item.active {
   background: var(--sc-green-light);
@@ -107,8 +107,9 @@ body {
   border-radius: 0 3px 3px 0;
 }
 
-.nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; opacity: 0.75; }
+.nav-icon { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.5; }
 .nav-item.active .nav-icon { opacity: 1; }
+.nav-icon svg { display: block; width: 16px; height: 16px; }
 
 .nav-badge {
   margin-left: auto;
@@ -239,12 +240,12 @@ body {
 .alert-card.warning { border-left-color: var(--amber); }
 
 .alert-icon {
-  width: 32px; height: 32px; border-radius: 8px;
+  width: 28px; height: 28px; border-radius: 7px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 15px; flex-shrink: 0;
+  flex-shrink: 0;
 }
-.alert-icon.red { background: var(--red-light); }
-.alert-icon.amber { background: var(--amber-light); }
+.alert-icon.red { background: var(--red-light); color: var(--red); }
+.alert-icon.amber { background: var(--amber-light); color: var(--amber); }
 
 .alert-body { flex: 1; }
 
@@ -286,7 +287,7 @@ body {
   font-weight: 600; margin-bottom: 7px;
 }
 
-.kpi-value { font-size: 32px; font-weight: 800; line-height: 1; margin-bottom: 5px; }
+.kpi-value { font-size: 28px; font-weight: 700; line-height: 1; margin-bottom: 5px; }
 
 .kpi-delta { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 3px; }
 .kpi-delta.up { color: var(--sc-green); }
@@ -307,9 +308,9 @@ body {
   transition: all 0.12s;
 }
 
-.store-card:hover { box-shadow: var(--shadow-md); }
-.store-card.critical { border-color: #fca5a5; background: #fffafa; }
-.store-card.warning { border-color: #fde68a; background: #fffdf5; }
+.store-card:hover { border-color: #d1d5db; }
+.store-card.critical { border-color: #fca5a5; }
+.store-card.warning { border-color: #fde68a; }
 
 .store-card-top {
   display: flex; align-items: center; gap: 7px; margin-bottom: 9px;
@@ -374,14 +375,15 @@ body {
 .feed-item:last-child { border-bottom: none; }
 
 .feed-icon-wrap {
-  width: 27px; height: 27px; border-radius: 7px;
+  width: 26px; height: 26px; border-radius: 6px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 12px; flex-shrink: 0; margin-top: 1px;
+  font-size: 11px; flex-shrink: 0; margin-top: 1px;
+  border: 1px solid var(--border);
 }
-.feed-icon-wrap.green { background: var(--border-light); }
-.feed-icon-wrap.red { background: var(--red-light); }
-.feed-icon-wrap.amber { background: var(--amber-light); }
-.feed-icon-wrap.blue { background: var(--border-light); }
+.feed-icon-wrap.green { background: white; }
+.feed-icon-wrap.red { background: var(--red-light); border-color: #fca5a5; }
+.feed-icon-wrap.amber { background: var(--amber-light); border-color: #fde68a; }
+.feed-icon-wrap.blue { background: white; }
 
 .feed-body { flex: 1; line-height: 1.4; }
 .feed-text { font-size: 12.5px; }
@@ -423,25 +425,24 @@ body {
 
 /* ── AGENT SECTION ── */
 .agent-card {
-  background: white; border-radius: var(--radius);
-  box-shadow: var(--shadow); overflow: hidden; margin-bottom: 14px;
+  background: var(--bg); border-radius: var(--radius);
+  overflow: hidden; margin-bottom: 14px;
 }
 
 .agent-head {
-  padding: 13px 17px;
+  padding: 12px 16px;
   display: flex; align-items: center; gap: 10px;
-  border-bottom: 1px solid var(--border-light);
 }
 
 .agent-avatar {
-  width: 30px; height: 30px;
+  width: 28px; height: 28px;
   background: var(--sc-green-light);
-  border-radius: 8px;
+  border-radius: 7px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 15px;
+  font-size: 13px;
 }
 
-.agent-name { font-size: 13.5px; font-weight: 700; }
+.agent-name { font-size: 13px; font-weight: 600; }
 .agent-status-line {
   font-size: 11px; color: var(--sc-green);
   display: flex; align-items: center; gap: 4px;
@@ -453,20 +454,24 @@ body {
 
 .ask-btn {
   margin-left: auto;
-  background: var(--sc-green); color: white; border: none;
-  border-radius: 7px; padding: 7px 14px;
-  font-size: 12.5px; font-weight: 600; cursor: pointer;
-  font-family: var(--font); transition: background 0.12s;
+  background: #1a1a2e; color: white; border: none;
+  border-radius: 20px; padding: 6px 14px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  font-family: var(--font); transition: opacity 0.12s;
 }
-.ask-btn:hover { background: var(--sc-green-mid); }
+.ask-btn:hover { opacity: 0.85; }
+
+.insight-items-wrap { display: flex; flex-direction: column; gap: 6px; padding: 0 0 12px; }
 
 .insight-item {
-  padding: 13px 17px;
-  display: flex; gap: 12px;
-  border-bottom: 1px solid var(--border-light);
+  background: white;
+  margin: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  padding: 12px 14px;
+  display: flex; gap: 10px;
   border-left: 3px solid transparent;
 }
-.insight-item:last-child { border-bottom: none; }
 .insight-item.ia { border-left-color: var(--red); }
 .insight-item.it { border-left-color: var(--sc-green); }
 .insight-item.ir { border-left-color: var(--amber); }
@@ -609,34 +614,34 @@ td.pending-cell { color: var(--text-light); }
 
   <nav class="sidebar-nav">
     <div class="nav-item active" onclick="switchView('today', this)">
-      <span class="nav-icon">🏠</span> Today
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span> Today
     </div>
     <div class="nav-item" onclick="switchView('foodsafety', this)">
-      <span class="nav-icon">🌡️</span> Food Safety
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/></svg></span> Food Safety
       <span class="nav-badge">3</span>
     </div>
     <div class="nav-item" onclick="switchView('brandstandards', this)">
-      <span class="nav-icon">✅</span> Brand Standards
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span> Brand Standards
     </div>
     <div class="nav-item" onclick="switchView('scheduling', this)">
-      <span class="nav-icon">📅</span> Scheduling
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> Scheduling
       <span class="nav-badge amber">2</span>
     </div>
     <div class="nav-item" onclick="switchView('myteam', this)">
-      <span class="nav-icon">👥</span> My Team
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span> My Team
     </div>
     <div class="nav-item" onclick="switchView('compliance', this)">
-      <span class="nav-icon">📋</span> Compliance &amp; Audits
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></span> Compliance &amp; Audits
     </div>
     <div class="nav-item" onclick="switchView('incidents', this)">
-      <span class="nav-icon">⚠️</span> Incidents
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span> Incidents
     </div>
     <div class="nav-item" onclick="switchView('maintenance', this)">
-      <span class="nav-icon">🔧</span> Maintenance
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></span> Maintenance
       <span class="nav-badge">1</span>
     </div>
     <div class="nav-item" onclick="switchView('reports', this)">
-      <span class="nav-icon">📊</span> Reports
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Reports
     </div>
   </nav>
 
@@ -663,9 +668,9 @@ td.pending-cell { color: var(--text-light); }
     </div>
     <div class="top-bar-right">
       <div class="top-bar-date">Thu 10 Apr 2026 — 09:41 AM</div>
-      <button class="icon-btn" title="Search">🔍</button>
+      <button class="icon-btn" title="Search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
       <button class="icon-btn" title="Notifications">
-        🔔
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
         <span class="notif-dot"></span>
       </button>
       <div class="user-avatar" style="width:30px;height:30px;font-size:11px">SC</div>
@@ -681,7 +686,7 @@ td.pending-cell { color: var(--text-light); }
     <div class="view active" id="view-today">
 
       <div class="section-head">
-        <div class="section-title">Good morning, Sarah 👋</div>
+        <div class="section-title">Good morning, Sarah</div>
         <div class="section-sub">8 stores · 3 items need your attention right now</div>
         <div class="sub-tabs">
           <div class="sub-tab active">Insights</div>
@@ -693,7 +698,7 @@ td.pending-cell { color: var(--text-light); }
       <!-- ALERTS -->
       <div class="alert-strip">
         <div class="alert-card critical">
-          <div class="alert-icon red">🚨</div>
+          <div class="alert-icon red"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
           <div class="alert-body">
             <div class="alert-store">Airport Terminal <span class="store-id">#1103</span></div>
             <div class="alert-msg">Walk-in cooler breach: 9.2°C (threshold 5°C) · Logged 02:14 AM · No corrective action assigned yet</div>
@@ -702,7 +707,7 @@ td.pending-cell { color: var(--text-light); }
           <button class="btn-primary">Assign Action</button>
         </div>
         <div class="alert-card warning">
-          <div class="alert-icon amber">⏰</div>
+          <div class="alert-icon amber"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
           <div class="alert-body">
             <div class="alert-store">Downtown Central <span class="store-id">#1087</span></div>
             <div class="alert-msg">Opening checklist not started · Shift start was 06:00 AM · 3h 41m overdue</div>
@@ -711,7 +716,7 @@ td.pending-cell { color: var(--text-light); }
           <button class="btn-primary">Chase Now</button>
         </div>
         <div class="alert-card warning">
-          <div class="alert-icon amber">📌</div>
+          <div class="alert-icon amber"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
           <div class="alert-body">
             <div class="alert-store">Riverside Drive <span class="store-id">#1198</span></div>
             <div class="alert-msg">Corrective action overdue 3 days: "Sanitizer dispenser repair" · Assigned to Jamie L.</div>
@@ -969,7 +974,7 @@ td.pending-cell { color: var(--text-light); }
               <div class="feed-view-all">View all →</div>
             </div>
             <div class="feed-item">
-              <div class="feed-icon-wrap red">🚨</div>
+              <div class="feed-icon-wrap red"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
               <div class="feed-body">
                 <div class="feed-text"><strong>Temp breach</strong> — Walk-in cooler 9.2°C</div>
                 <div class="feed-store-tag">Airport Terminal #1103</div>
@@ -977,7 +982,7 @@ td.pending-cell { color: var(--text-light); }
               <div class="feed-time">7h 27m</div>
             </div>
             <div class="feed-item">
-              <div class="feed-icon-wrap amber">📌</div>
+              <div class="feed-icon-wrap amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
               <div class="feed-body">
                 <div class="feed-text"><strong>Action created:</strong> Cooler breach investigation</div>
                 <div class="feed-store-tag">Airport Terminal #1103</div>
@@ -985,7 +990,7 @@ td.pending-cell { color: var(--text-light); }
               <div class="feed-time">7h 26m</div>
             </div>
             <div class="feed-item">
-              <div class="feed-icon-wrap green">✅</div>
+              <div class="feed-icon-wrap green"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
               <div class="feed-body">
                 <div class="feed-text"><strong>Marcus T.</strong> completed Opening Checklist</div>
                 <div class="feed-store-tag">Harbor View #1221</div>
@@ -993,7 +998,7 @@ td.pending-cell { color: var(--text-light); }
               <div class="feed-time">8 min</div>
             </div>
             <div class="feed-item">
-              <div class="feed-icon-wrap green">✅</div>
+              <div class="feed-icon-wrap green"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
               <div class="feed-body">
                 <div class="feed-text"><strong>Sarah K.</strong> completed Food Safety Check</div>
                 <div class="feed-store-tag">Huntington Ave #1042</div>
@@ -1001,7 +1006,7 @@ td.pending-cell { color: var(--text-light); }
               <div class="feed-time">31 min</div>
             </div>
             <div class="feed-item">
-              <div class="feed-icon-wrap blue">📚</div>
+              <div class="feed-icon-wrap blue"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
               <div class="feed-body">
                 <div class="feed-text">Training reminder sent: Food Handling Module</div>
                 <div class="feed-store-tag">University Quarter #1264</div>
@@ -1009,7 +1014,7 @@ td.pending-cell { color: var(--text-light); }
               <div class="feed-time">3h ago</div>
             </div>
             <div class="feed-item">
-              <div class="feed-icon-wrap green">✅</div>
+              <div class="feed-icon-wrap green"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
               <div class="feed-body">
                 <div class="feed-text"><strong>Priya N.</strong> completed Opening Checklist</div>
                 <div class="feed-store-tag">Westfield Mall #1156</div>
@@ -1017,7 +1022,7 @@ td.pending-cell { color: var(--text-light); }
               <div class="feed-time">3h 12m</div>
             </div>
             <div class="feed-item">
-              <div class="feed-icon-wrap amber">⏰</div>
+              <div class="feed-icon-wrap amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
               <div class="feed-body">
                 <div class="feed-text">Opening checklist still not started</div>
                 <div class="feed-store-tag">Downtown Central #1087</div>
@@ -1079,15 +1084,16 @@ td.pending-cell { color: var(--text-light); }
       <!-- REGIONAL OPS AGENT -->
       <div class="agent-card">
         <div class="agent-head">
-          <div class="agent-avatar">✦</div>
+          <div class="agent-avatar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00b274" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <div>
             <div class="agent-name">Regional Ops Agent</div>
             <div class="agent-status-line">Active · Updated 6 min ago</div>
           </div>
-          <button class="ask-btn">✦ Ask Agent</button>
+          <button class="ask-btn">+ Ask Agent</button>
         </div>
+        <div class="insight-items-wrap">
         <div class="insight-item ia">
-          <div class="insight-icon red">🚨</div>
+          <div class="insight-icon red"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
           <div>
             <div class="insight-title-row">
               <div class="insight-title">Walk-in cooler breach unresolved — 7 hours</div>
@@ -1098,7 +1104,7 @@ td.pending-cell { color: var(--text-light); }
           </div>
         </div>
         <div class="insight-item it">
-          <div class="insight-icon green">📈</div>
+          <div class="insight-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
           <div>
             <div class="insight-title-row">
               <div class="insight-title">Region compliance up 3 points week-on-week</div>
@@ -1109,7 +1115,7 @@ td.pending-cell { color: var(--text-light); }
           </div>
         </div>
         <div class="insight-item ir">
-          <div class="insight-icon amber">💡</div>
+          <div class="insight-icon amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
           <div>
             <div class="insight-title-row">
               <div class="insight-title">University Quarter training below 65% — certification deadline in 12 days</div>
@@ -1119,7 +1125,8 @@ td.pending-cell { color: var(--text-light); }
             <div class="insight-ts">3h ago</div>
           </div>
         </div>
-      </div>
+        </div><!-- /insight-items-wrap -->
+      </div><!-- /agent-card -->
 
     </div><!-- /view-today -->
 
@@ -1232,65 +1239,65 @@ td.pending-cell { color: var(--text-light); }
           <tbody>
             <tr>
               <td><strong>Airport Terminal</strong> <span style="font-size:11px;color:var(--text-muted)">#1103</span></td>
-              <td class="overdue">🌡️ <strong style="color:var(--red)">9.2°C</strong> <span style="font-size:11px;color:var(--red)">↑ breach</span></td>
-              <td class="done"><span style="color:var(--text-muted)">−18.4°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">4.1°C ✓</span></td>
+              <td class="overdue"> <strong style="color:var(--red)">9.2°C</strong> <span style="font-size:11px;color:var(--red)">↑ breach</span></td>
+              <td class="done"><span style="color:var(--text-muted)">−18.4°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">4.1°C  </span></td>
               <td>09:38 AM</td>
               <td><span class="pill pill-red">Critical</span></td>
             </tr>
             <tr>
               <td><strong>Downtown Central</strong> <span style="font-size:11px;color:var(--text-muted)">#1087</span></td>
-              <td class="done"><span style="color:var(--text-muted)">3.8°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">−19.1°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">3.9°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.8°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">−19.1°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.9°C  </span></td>
               <td>09:40 AM</td>
               <td><span class="pill pill-green">Normal</span></td>
             </tr>
             <tr>
               <td><strong>Huntington Ave</strong> <span style="font-size:11px;color:var(--text-muted)">#1042</span></td>
-              <td class="done"><span style="color:var(--text-muted)">2.9°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">−20.2°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">4.4°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">2.9°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">−20.2°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">4.4°C  </span></td>
               <td>09:39 AM</td>
               <td><span class="pill pill-green">Normal</span></td>
             </tr>
             <tr>
               <td><strong>Westfield Mall</strong> <span style="font-size:11px;color:var(--text-muted)">#1156</span></td>
-              <td class="done"><span style="color:var(--text-muted)">3.3°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">−18.7°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">3.7°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.3°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">−18.7°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.7°C  </span></td>
               <td>09:37 AM</td>
               <td><span class="pill pill-green">Normal</span></td>
             </tr>
             <tr>
               <td><strong>Riverside Drive</strong> <span style="font-size:11px;color:var(--text-muted)">#1198</span></td>
-              <td class="inprog">🌡️ <strong style="color:var(--amber)">4.8°C</strong> <span style="font-size:11px;color:var(--amber)">↑ near limit</span></td>
-              <td class="done"><span style="color:var(--text-muted)">−17.9°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">4.0°C ✓</span></td>
+              <td class="inprog"> <strong style="color:var(--amber)">4.8°C</strong> <span style="font-size:11px;color:var(--amber)">↑ near limit</span></td>
+              <td class="done"><span style="color:var(--text-muted)">−17.9°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">4.0°C  </span></td>
               <td>09:35 AM</td>
               <td><span class="pill pill-amber">Watch</span></td>
             </tr>
             <tr>
               <td><strong>Harbor View</strong> <span style="font-size:11px;color:var(--text-muted)">#1221</span></td>
-              <td class="done"><span style="color:var(--text-muted)">2.7°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">−21.0°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">3.5°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">2.7°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">−21.0°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.5°C  </span></td>
               <td>09:41 AM</td>
               <td><span class="pill pill-green">Normal</span></td>
             </tr>
             <tr>
               <td><strong>University Quarter</strong> <span style="font-size:11px;color:var(--text-muted)">#1264</span></td>
-              <td class="done"><span style="color:var(--text-muted)">3.1°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">−19.6°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">4.2°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.1°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">−19.6°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">4.2°C  </span></td>
               <td>09:33 AM</td>
               <td><span class="pill pill-green">Normal</span></td>
             </tr>
             <tr>
               <td><strong>Pacific Highway</strong> <span style="font-size:11px;color:var(--text-muted)">#1287</span></td>
-              <td class="done"><span style="color:var(--text-muted)">3.6°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">−18.3°C ✓</span></td>
-              <td class="done"><span style="color:var(--text-muted)">3.8°C ✓</span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.6°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">−18.3°C  </span></td>
+              <td class="done"><span style="color:var(--text-muted)">3.8°C  </span></td>
               <td>09:40 AM</td>
               <td><span class="pill pill-green">Normal</span></td>
             </tr>
@@ -1301,15 +1308,16 @@ td.pending-cell { color: var(--text-light); }
       <!-- FOOD SAFETY AGENT -->
       <div class="agent-card">
         <div class="agent-head">
-          <div class="agent-avatar">✦</div>
+          <div class="agent-avatar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00b274" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <div>
             <div class="agent-name">Food Safety Agent</div>
             <div class="agent-status-line">Active · Updated 6 min ago</div>
           </div>
-          <button class="ask-btn">✦ Ask Agent</button>
+          <button class="ask-btn">+ Ask Agent</button>
         </div>
+        <div class="insight-items-wrap">
         <div class="insight-item ia">
-          <div class="insight-icon red">🌡️</div>
+          <div class="insight-icon red"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
           <div>
             <div class="insight-title-row">
               <div class="insight-title">Airport Terminal cooler breach — potential product impact</div>
@@ -1320,7 +1328,7 @@ td.pending-cell { color: var(--text-light); }
           </div>
         </div>
         <div class="insight-item ir">
-          <div class="insight-icon amber">⚠️</div>
+          <div class="insight-icon amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
           <div>
             <div class="insight-title-row">
               <div class="insight-title">Riverside Drive cooler trending toward threshold</div>
@@ -1331,7 +1339,7 @@ td.pending-cell { color: var(--text-light); }
           </div>
         </div>
         <div class="insight-item it">
-          <div class="insight-icon green">✅</div>
+          <div class="insight-icon green"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div>
             <div class="insight-title-row">
               <div class="insight-title">HACCP compliance rate at 94% — highest in 6 months</div>
@@ -1341,7 +1349,8 @@ td.pending-cell { color: var(--text-light); }
             <div class="insight-ts">1h ago</div>
           </div>
         </div>
-      </div>
+        </div><!-- /insight-items-wrap -->
+      </div><!-- /agent-card -->
 
     </div><!-- /view-foodsafety -->
 
@@ -1401,65 +1410,65 @@ td.pending-cell { color: var(--text-light); }
           <tbody>
             <tr>
               <td><strong>Airport Terminal</strong> <span style="font-size:11px;color:var(--text-muted)">#1103</span></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="overdue"><div class="cell-check">🔴</div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="overdue"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></td>
               <td class="pending-cell">—</td>
               <td><span class="pill pill-amber">67%</span></td>
             </tr>
             <tr>
               <td><strong>Downtown Central</strong> <span style="font-size:11px;color:var(--text-muted)">#1087</span></td>
-              <td class="overdue"><div class="cell-check">🔴</div></td>
-              <td class="inprog"><div class="cell-check">🟡</div></td>
+              <td class="overdue"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></td>
+              <td class="inprog"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/></svg></div></td>
               <td class="pending-cell">—</td>
               <td class="pending-cell">—</td>
               <td><span class="pill pill-red">25%</span></td>
             </tr>
             <tr>
               <td><strong>Huntington Ave</strong> <span style="font-size:11px;color:var(--text-muted)">#1042</span></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
               <td class="pending-cell">—</td>
               <td><span class="pill pill-green">100%</span></td>
             </tr>
             <tr>
               <td><strong>Westfield Mall</strong> <span style="font-size:11px;color:var(--text-muted)">#1156</span></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
               <td class="pending-cell">—</td>
               <td><span class="pill pill-green">100%</span></td>
             </tr>
             <tr>
               <td><strong>Riverside Drive</strong> <span style="font-size:11px;color:var(--text-muted)">#1198</span></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="overdue"><div class="cell-check">🔴</div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="overdue"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></td>
               <td class="pending-cell">—</td>
               <td><span class="pill pill-amber">67%</span></td>
             </tr>
             <tr>
               <td><strong>Harbor View</strong> <span style="font-size:11px;color:var(--text-muted)">#1221</span></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
               <td class="pending-cell">—</td>
               <td><span class="pill pill-green">100%</span></td>
             </tr>
             <tr>
               <td><strong>University Quarter</strong> <span style="font-size:11px;color:var(--text-muted)">#1264</span></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="inprog"><div class="cell-check">🟡</div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="inprog"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/></svg></div></td>
               <td class="pending-cell">—</td>
               <td class="pending-cell">—</td>
               <td><span class="pill pill-amber">75%</span></td>
             </tr>
             <tr>
               <td><strong>Pacific Highway</strong> <span style="font-size:11px;color:var(--text-muted)">#1287</span></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="done"><div class="cell-check">✅</div></td>
-              <td class="done"><div class="cell-check">✅</div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
+              <td class="done"><div class="cell-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></td>
               <td class="pending-cell">—</td>
               <td><span class="pill pill-green">100%</span></td>
             </tr>
@@ -1490,7 +1499,7 @@ td.pending-cell { color: var(--text-light); }
         <div class="kpi-card">
           <div class="kpi-label">Region Labour %</div>
           <div class="kpi-value">28<span style="font-size:18px;font-weight:600">%</span></div>
-          <div class="kpi-delta up">↓ 1pt vs target ✓</div>
+          <div class="kpi-delta up">↓ 1pt vs target  </div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Today's Revenue Pace</div>
@@ -1512,7 +1521,7 @@ td.pending-cell { color: var(--text-light); }
       <!-- OPEN SHIFT ALERTS -->
       <div class="alert-strip" style="margin-bottom:14px">
         <div class="alert-card warning">
-          <div class="alert-icon amber">📅</div>
+          <div class="alert-icon amber"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
           <div class="alert-body">
             <div class="alert-store">Downtown Central <span class="store-id">#1087</span></div>
             <div class="alert-msg">2 crew members called out for PM shift (2–10 PM). Shift currently understaffed by 2. Peak dinner period 5–8 PM.</div>
@@ -1521,7 +1530,7 @@ td.pending-cell { color: var(--text-light); }
           <button class="btn-primary">Find Cover</button>
         </div>
         <div class="alert-card warning">
-          <div class="alert-icon amber">📅</div>
+          <div class="alert-icon amber"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
           <div class="alert-body">
             <div class="alert-store">University Quarter <span class="store-id">#1264</span></div>
             <div class="alert-msg">Shift supervisor called in sick. Opening shift running without supervisor cover since 06:00 AM.</div>
@@ -1754,15 +1763,16 @@ td.pending-cell { color: var(--text-light); }
       </div>
       <div class="agent-card">
         <div class="agent-head">
-          <div class="agent-avatar">✦</div>
+          <div class="agent-avatar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00b274" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <div>
             <div class="agent-name">Compliance Agent</div>
             <div class="agent-status-line">Active · Updated 2h ago</div>
           </div>
-          <button class="ask-btn">✦ Ask Agent</button>
+          <button class="ask-btn">+ Ask Agent</button>
         </div>
+        <div class="insight-items-wrap">
         <div class="insight-item ir">
-          <div class="insight-icon amber">📋</div>
+          <div class="insight-icon amber"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></div>
           <div>
             <div class="insight-title-row">
               <div class="insight-title">Airport Terminal audit readiness is at risk</div>
@@ -1773,7 +1783,7 @@ td.pending-cell { color: var(--text-light); }
           </div>
         </div>
         <div class="insight-item it">
-          <div class="insight-icon green">🏆</div>
+          <div class="insight-icon green"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div>
             <div class="insight-title-row">
               <div class="insight-title">Huntington Ave scored 98% in last week's brand audit</div>
@@ -1783,7 +1793,8 @@ td.pending-cell { color: var(--text-light); }
             <div class="insight-ts">5 days ago</div>
           </div>
         </div>
-      </div>
+        </div><!-- /insight-items-wrap -->
+      </div><!-- /agent-card -->
     </div>
 
     <!-- ═══════════════════════════════════════════════
@@ -1828,9 +1839,9 @@ td.pending-cell { color: var(--text-light); }
           <div class="action-body">
             <div class="action-title">Customer illness complaint — suspected food handling</div>
             <div class="action-meta">
-              <span>📍 Airport Terminal #1103</span>
-              <span>👤 Assigned: Sarah Chen (you)</span>
-              <span>📁 Investigation open</span>
+              <span>Airport Terminal #1103</span>
+              <span>Assigned: Sarah Chen (you)</span>
+              <span>Investigation open</span>
             </div>
           </div>
           <div class="action-right">
@@ -1843,9 +1854,9 @@ td.pending-cell { color: var(--text-light); }
           <div class="action-body">
             <div class="action-title">Slip and fall — wet floor, no signage</div>
             <div class="action-meta">
-              <span>📍 Riverside Drive #1198</span>
-              <span>👤 Assigned: Jamie L.</span>
-              <span>📁 Awaiting witness statement</span>
+              <span>Riverside Drive #1198</span>
+              <span>Assigned: Jamie L.</span>
+              <span>Awaiting witness statement</span>
             </div>
           </div>
           <div class="action-right">
@@ -1898,7 +1909,7 @@ td.pending-cell { color: var(--text-light); }
           <div class="priority-dot high"></div>
           <div class="action-body">
             <div class="action-title">Walk-in cooler investigation — post breach</div>
-            <div class="action-meta"><span>📍 Airport Terminal #1103</span><span>🔧 Refrigeration tech called</span></div>
+            <div class="action-meta"><span>Airport Terminal #1103</span><span>Refrigeration tech called</span></div>
           </div>
           <div class="action-right">
             <div class="action-due overdue">Opened today</div>
@@ -1909,7 +1920,7 @@ td.pending-cell { color: var(--text-light); }
           <div class="priority-dot med"></div>
           <div class="action-body">
             <div class="action-title">Sanitizer dispenser repair</div>
-            <div class="action-meta"><span>📍 Riverside Drive #1198</span><span>👤 Jamie L.</span></div>
+            <div class="action-meta"><span>Riverside Drive #1198</span><span>Jamie L.</span></div>
           </div>
           <div class="action-right">
             <div class="action-due overdue">3 days overdue</div>
@@ -1920,7 +1931,7 @@ td.pending-cell { color: var(--text-light); }
           <div class="priority-dot low"></div>
           <div class="action-body">
             <div class="action-title">Deep fryer #2 service — annual PM</div>
-            <div class="action-meta"><span>📍 Westfield Mall #1156</span><span>👤 Facilities team</span></div>
+            <div class="action-meta"><span>Westfield Mall #1156</span><span>Facilities team</span></div>
           </div>
           <div class="action-right">
             <div class="action-due today">Due Apr 15</div>
@@ -1931,7 +1942,7 @@ td.pending-cell { color: var(--text-light); }
           <div class="priority-dot low"></div>
           <div class="action-body">
             <div class="action-title">Drive-through speaker system replacement</div>
-            <div class="action-meta"><span>📍 Downtown Central #1087</span><span>👤 IT/Facilities</span></div>
+            <div class="action-meta"><span>Downtown Central #1087</span><span>IT/Facilities</span></div>
           </div>
           <div class="action-right">
             <div class="action-due ok">Due Apr 22</div>
@@ -1974,7 +1985,7 @@ td.pending-cell { color: var(--text-light); }
         <div class="kpi-card">
           <div class="kpi-label">Labour % (MTD)</div>
           <div class="kpi-value">28<span style="font-size:18px;font-weight:600">%</span></div>
-          <div class="kpi-delta up">↓ 1pt vs target ✓</div>
+          <div class="kpi-delta up">↓ 1pt vs target  </div>
         </div>
       </div>
       <div class="chart-card">
